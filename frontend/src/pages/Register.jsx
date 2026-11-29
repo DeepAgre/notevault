@@ -105,7 +105,7 @@ function Register() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#fffaf7] text-slate-900">
+    <div className="nv-register relative min-h-screen overflow-hidden bg-[#fffaf7] text-slate-900">
       {/* Colorful background */}
       <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-cyan-300/40 blur-[110px]" />
       <div className="pointer-events-none absolute right-[-120px] top-20 h-[420px] w-[420px] rounded-full bg-pink-300/40 blur-[130px]" />
@@ -113,12 +113,12 @@ function Register() {
       <div className="pointer-events-none absolute bottom-[-120px] right-[10%] h-[320px] w-[320px] rounded-full bg-yellow-200/50 blur-[110px]" />
 
       {/* Main */}
-      <div className="relative flex min-h-screen items-center justify-center px-5 py-10">
+      <div className="nv-register-layout relative mx-auto flex min-h-screen items-center justify-center px-5 py-10 md:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="w-full max-w-[430px]"
+          className="nv-register-card w-full max-w-[430px]"
         >
           {/* Logo */}
           <div className="mb-8 text-center">
