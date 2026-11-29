@@ -55,7 +55,7 @@ function About() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#292726] pb-20">
+    <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-20">
       <div className="pointer-events-none fixed -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#D9F5FF] blur-3xl opacity-60" />
       <div className="pointer-events-none fixed -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#F0E5FF] blur-3xl opacity-60" />
 
@@ -63,10 +63,10 @@ function About() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col">
           <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C6CF2] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#31463A] text-white shadow-sm">
               <FileText size={20} />
             </div>
-            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#7C6CF2]">Vault</span></span>
+            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#31463A]">Vault</span></span>
           </button>
 
           <div className="mt-10 space-y-1.5">
@@ -89,7 +89,7 @@ function About() {
             <button onClick={() => navigate("/settings")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
               <Settings size={18} /> Settings
             </button>
-            <button onClick={() => navigate("/about")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]">
+            <button onClick={() => navigate("/about")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]">
               <Info size={18} /> About NoteVault
             </button>
           </div>
@@ -106,10 +106,10 @@ function About() {
           {/* Mobile top bar */}
           <div className="mb-6 flex items-center justify-between md:hidden" ref={mobileMenuRef}>
             <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C6CF2] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#31463A] text-white">
                 <FileText size={18} />
               </div>
-              <span className="font-bold">Note<span className="text-[#7C6CF2]">Vault</span></span>
+              <span className="font-bold">Note<span className="text-[#31463A]">Vault</span></span>
             </button>
             <button onClick={() => setShowMobileMenu((prev) => !prev)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E3DB] bg-white text-[#625E59]">
               {showMobileMenu ? <X size={19} /> : <Menu size={19} />}
@@ -125,7 +125,7 @@ function About() {
                     <button onClick={() => navigate("/trash")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Trash2 size={18} /> Trash ({stats.trash_notes})</button>
                     <button onClick={() => navigate("/resources")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><BookOpen size={18} /> Wellness Resources</button>
                     <button onClick={() => navigate("/settings")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Settings size={18} /> Settings</button>
-                    <button onClick={() => navigate("/about")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]"><Info size={18} /> About NoteVault</button>
+                    <button onClick={() => navigate("/about")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]"><Info size={18} /> About NoteVault</button>
                     <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#A35A62] hover:bg-[#FFF0F1]"><LogOut size={18} /> Logout</button>
                   </div>
                 </motion.div>
@@ -136,10 +136,10 @@ function About() {
           <div className="mx-auto max-w-3xl pt-2">
             {/* Page Header */}
             <div className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7C6CF2]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#31463A]">
                 About NoteVault
               </p>
-              <h1 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-[#302D2A]">
+              <h1 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-[#293B32]">
                 A Safe Sanctuary for Your Mind
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#77716B]">
@@ -151,7 +151,7 @@ function About() {
             <div className="space-y-12">
               {/* Section 1: Why We Built NoteVault */}
               <section className="border-b border-[#EFEAE0] pb-10">
-                <h2 className="text-xl font-bold text-[#302D2A] flex items-center gap-2.5">
+                <h2 className="text-xl font-bold text-[#293B32] flex items-center gap-2.5">
                   <Heart size={20} className="text-[#116466]" />
                   Why We Built NoteVault
                 </h2>
@@ -165,13 +165,13 @@ function About() {
 
               {/* Section 2: What Makes NoteVault Unique */}
               <section className="border-b border-[#EFEAE0] pb-10">
-                <h2 className="text-xl font-bold text-[#302D2A] flex items-center gap-2.5">
-                  <Sparkles size={20} className="text-[#7C6CF2]" />
+                <h2 className="text-xl font-bold text-[#293B32] flex items-center gap-2.5">
+                  <Sparkles size={20} className="text-[#31463A]" />
                   What Makes NoteVault Unique
                 </h2>
                 <div className="mt-6 space-y-6">
                   <div>
-                    <h3 className="text-sm font-bold text-[#302D2A] flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-[#293B32] flex items-center gap-2">
                       <Compass size={16} className="text-[#116466]" /> Guided Decompression
                     </h3>
                     <p className="text-xs text-[#77716B] mt-1 leading-6">
@@ -180,7 +180,7 @@ function About() {
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-[#302D2A] flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-[#293B32] flex items-center gap-2">
                       <Sparkles size={16} className="text-[#9A7B00]" /> Wellness Arcade
                     </h3>
                     <p className="text-xs text-[#77716B] mt-1 leading-6">
@@ -189,7 +189,7 @@ function About() {
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-[#302D2A] flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-[#293B32] flex items-center gap-2">
                       <Shield size={16} className="text-[#6D4AA0]" /> Private & Secure
                     </h3>
                     <p className="text-xs text-[#77716B] mt-1 leading-6">
@@ -201,7 +201,7 @@ function About() {
 
               {/* Section 3: How It Works */}
               <section className="pb-6">
-                <h2 className="text-xl font-bold text-[#302D2A] flex items-center gap-2.5">
+                <h2 className="text-xl font-bold text-[#293B32] flex items-center gap-2.5">
                   <BookOpen size={20} className="text-[#C58B16]" />
                   How It Works
                 </h2>
@@ -210,18 +210,18 @@ function About() {
                 </p>
 
                 <div className="mt-6 space-y-4">
-                  <div className="pl-4 border-l-2 border-[#7C6CF2]">
-                    <h3 className="text-sm font-bold text-[#302D2A]">1. Check Into Your Sanctuary Hub</h3>
+                  <div className="pl-4 border-l-2 border-[#31463A]">
+                    <h3 className="text-sm font-bold text-[#293B32]">1. Check Into Your Sanctuary Hub</h3>
                     <p className="text-xs text-[#77716B] mt-1">View your active writing streaks, stream global background soundscapes (Rainfall or Forest), and check your emotional spectrum scale.</p>
                   </div>
 
                   <div className="pl-4 border-l-2 border-[#52B788]">
-                    <h3 className="text-sm font-bold text-[#302D2A]">2. Log or Reflect Freely</h3>
+                    <h3 className="text-sm font-bold text-[#293B32]">2. Log or Reflect Freely</h3>
                     <p className="text-xs text-[#77716B] mt-1">Use either our structured Guided Decompression format or free-form journaling to capture whatever is on your mind.</p>
                   </div>
 
                   <div className="pl-4 border-l-2 border-[#C58B16]">
-                    <h3 className="text-sm font-bold text-[#302D2A]">3. Engage with the Wellness Arcade</h3>
+                    <h3 className="text-sm font-bold text-[#293B32]">3. Engage with the Wellness Arcade</h3>
                     <p className="text-xs text-[#77716B] mt-1">Take a breather in our interactive pacing pod or tackle micro-quests whenever you need an emotional reset.</p>
                   </div>
                 </div>

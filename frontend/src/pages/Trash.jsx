@@ -108,9 +108,9 @@ function Trash() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#FFFDF8]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#F2F0EA]">
         <div className="flex items-center gap-3 text-sm text-[#77716B]">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#7C6CF2]" />
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
           <span>Loading trash...</span>
         </div>
       </div>
@@ -118,7 +118,7 @@ function Trash() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#292726] pb-16">
+    <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-16">
       <div className="pointer-events-none fixed -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#D9F5FF] blur-3xl opacity-60" />
       <div className="pointer-events-none fixed -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#F0E5FF] blur-3xl opacity-60" />
 
@@ -126,10 +126,10 @@ function Trash() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col">
           <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C6CF2] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#31463A] text-white shadow-sm">
               <FileText size={20} />
             </div>
-            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#7C6CF2]">Vault</span></span>
+            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#31463A]">Vault</span></span>
           </button>
 
           <div className="mt-10 space-y-1.5">
@@ -168,10 +168,10 @@ function Trash() {
           {/* Mobile top bar */}
           <div className="mb-6 flex items-center justify-between md:hidden" ref={mobileMenuRef}>
             <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C6CF2] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#31463A] text-white">
                 <FileText size={18} />
               </div>
-              <span className="font-bold">Note<span className="text-[#7C6CF2]">Vault</span></span>
+              <span className="font-bold">Note<span className="text-[#31463A]">Vault</span></span>
             </button>
             <button onClick={() => setShowMobileMenu((value) => !value)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E3DB] bg-white text-[#625E59]">
               {showMobileMenu ? <X size={19} /> : <Menu size={19} />}
@@ -212,7 +212,7 @@ function Trash() {
           {/* Header */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-4xl font-bold tracking-tight text-[#302D2A] md:text-5xl">Trash</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-[#293B32] md:text-5xl">Trash</h1>
               <p className="mt-2 text-sm leading-6 text-[#77716B]">Reflections you have tucked away. Restore them anytime or permanently clear them.</p>
             </div>
 
@@ -237,7 +237,7 @@ function Trash() {
             {trashNotes.length === 0 ? (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[360px] flex-col items-center justify-center rounded-[32px] border border-dashed border-[#DDD7CD] bg-white px-6 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF0F2] text-2xl text-[#B85D69]">🗑️</div>
-                <h2 className="mt-6 text-xl font-semibold text-[#302D2A]">Trash is empty</h2>
+                <h2 className="mt-6 text-xl font-semibold text-[#293B32]">Trash is empty</h2>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#77716B]">Deleted reflections will appear here. You can restore them whenever you are ready.</p>
               </motion.div>
             ) : (
@@ -253,7 +253,7 @@ function Trash() {
                         <span className="text-xs font-medium text-[#AAA39B]">#{note.id}</span>
                       </div>
 
-                      <h2 className="mt-5 break-words text-xl font-semibold tracking-tight text-[#302D2A]">{note.title}</h2>
+                      <h2 className="mt-5 break-words text-xl font-semibold tracking-tight text-[#293B32]">{note.title}</h2>
                       <p className="mt-4 line-clamp-4 text-sm leading-7 text-[#77716B]">{note.content}</p>
 
                       <div className="mt-auto pt-7">
@@ -296,7 +296,7 @@ function Trash() {
               <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#3D3940]/35 p-4 backdrop-blur-sm" onClick={() => setNoteToDelete(null)}>
                 <motion.div initial={{ opacity: 0, scale: 0.97, y: 15 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-[30px] bg-white p-7 shadow-2xl">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF0F2] text-[#B85D69]"><Trash2 size={21} /></div>
-                  <h2 className="mt-5 text-xl font-bold text-[#302D2A]">Delete permanently?</h2>
+                  <h2 className="mt-5 text-xl font-bold text-[#293B32]">Delete permanently?</h2>
                   <p className="mt-2 text-sm leading-6 text-[#77716B]">"{noteToDelete.title}" will be permanently deleted and cannot be recovered.</p>
                   <div className="mt-7 flex justify-end gap-2">
                     <button onClick={() => setNoteToDelete(null)} disabled={actionLoading} className="cursor-pointer rounded-xl px-5 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">Cancel</button>
@@ -323,7 +323,7 @@ function Trash() {
               <div className="fixed inset-0 z-[75] flex items-center justify-center bg-[#3D3940]/35 p-4 backdrop-blur-sm" onClick={() => setShowDeleteAllModal(false)}>
                 <motion.div initial={{ opacity: 0, scale: 0.97, y: 15 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-[30px] bg-white p-7 shadow-2xl">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF0F2] text-[#B85D69]"><Trash2 size={21} /></div>
-                  <h2 className="mt-5 text-xl font-bold text-[#302D2A]">Clear all trash permanently?</h2>
+                  <h2 className="mt-5 text-xl font-bold text-[#293B32]">Clear all trash permanently?</h2>
                   <p className="mt-2 text-sm leading-6 text-[#77716B]">All items in your trash will be permanently removed. This action cannot be undone.</p>
                   <div className="mt-7 flex justify-end gap-2">
                     <button onClick={() => setShowDeleteAllModal(false)} disabled={actionLoading} className="cursor-pointer rounded-xl px-5 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">Cancel</button>

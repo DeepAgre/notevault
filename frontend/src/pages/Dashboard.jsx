@@ -281,9 +281,9 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#FFFDF8]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#F2F0EA]">
         <div className="flex items-center gap-3 text-sm text-[#77716B]">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#7C6CF2]" />
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
           <span>Opening your sanctuary...</span>
         </div>
       </div>
@@ -291,7 +291,7 @@ function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#292726] pb-16 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-16 overflow-x-hidden">
       <div className="pointer-events-none fixed -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#D9F5FF] blur-3xl opacity-60" />
       <div className="pointer-events-none fixed -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#F0E5FF] blur-3xl opacity-60" />
 
@@ -299,14 +299,14 @@ function Dashboard() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col z-10">
           <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C6CF2] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#31463A] text-white shadow-sm">
               <FileText size={20} />
             </div>
-            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#7C6CF2]">Vault</span></span>
+            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#31463A]">Vault</span></span>
           </button>
 
           <div className="mt-10 space-y-1.5">
-            <button onClick={() => navigate("/dashboard")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]">
+            <button onClick={() => navigate("/dashboard")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]">
               <Compass size={18} /> Sanctuary Hub
             </button>
             <button onClick={() => navigate("/reflections")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
@@ -342,10 +342,10 @@ function Dashboard() {
           {/* Mobile top bar */}
           <div className="mb-6 flex items-center justify-between md:hidden" ref={mobileMenuRef}>
             <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C6CF2] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#31463A] text-white">
                 <FileText size={18} />
               </div>
-              <span className="font-bold">Note<span className="text-[#7C6CF2]">Vault</span></span>
+              <span className="font-bold">Note<span className="text-[#31463A]">Vault</span></span>
             </button>
             <button onClick={() => setShowMobileMenu((prev) => !prev)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E3DB] bg-white text-[#625E59]">
               {showMobileMenu ? <X size={19} /> : <Menu size={19} />}
@@ -355,7 +355,7 @@ function Dashboard() {
               {showMobileMenu && (
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="absolute left-4 right-4 top-16 z-50 rounded-3xl border border-[#E9E5DD] bg-white p-4 shadow-xl md:hidden">
                   <div className="space-y-2">
-                    <button onClick={() => navigate("/dashboard")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]"><Compass size={18} /> Sanctuary Hub</button>
+                    <button onClick={() => navigate("/dashboard")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]"><Compass size={18} /> Sanctuary Hub</button>
                     <button onClick={() => navigate("/reflections")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><FileText size={18} /> Reflections Vault</button>
                     <button onClick={() => navigate("/wellness-arcade")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Sparkles size={18} /> Wellness Arcade</button>
                     <button onClick={() => navigate("/trash")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Trash2 size={18} /> Trash ({stats.trash_notes})</button>
@@ -374,7 +374,7 @@ function Dashboard() {
             <div>
               <p className="text-sm font-medium text-[#8C857D]">Your daily emotional reflection & decompression sanctuary</p>
               <div className="flex flex-wrap items-center gap-3 mt-1">
-                <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#292726]">Sanctuary Hub</h1>
+                <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#24342C]">Sanctuary Hub</h1>
                 <div className="flex items-center gap-1.5 rounded-full bg-[#FFF3E0] px-3.5 py-1.5 border border-[#FFE0B2] text-[#E65100] shadow-sm">
                   <Flame size={16} fill="currentColor" />
                   <span className="text-xs font-bold">{streakDays} Day Streak</span>
@@ -387,7 +387,7 @@ function Dashboard() {
               <button onClick={() => navigate("/reflections")} className="flex cursor-pointer items-center gap-2 rounded-2xl border border-[#E3DED6] bg-white px-5 py-3 text-sm font-semibold text-[#625E59] shadow-sm transition hover:bg-[#F7F5F0]">
                 <FileText size={18} /> View All Reflections
               </button>
-              <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} onClick={() => setShowModal(true)} className="flex cursor-pointer items-center gap-2 rounded-2xl bg-[#7C6CF2] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#7C6CF2]/20 transition hover:bg-[#6E5EE5]">
+              <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} onClick={() => setShowModal(true)} className="flex cursor-pointer items-center gap-2 rounded-2xl bg-[#31463A] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#31463A]/20 transition hover:bg-[#405B49]">
                 <Plus size={18} /> New reflection
               </motion.button>
             </div>
@@ -471,11 +471,11 @@ function Dashboard() {
           {/* System Validation & Feedback Section with Animated Queue */}
           <section className="mt-8 rounded-[28px] border border-[#EAE6DE] bg-white p-6 md:p-8 shadow-sm">
             <div className="flex items-center gap-3 border-b border-[#F0ECE1] pb-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0EDFF] text-[#7C6CF2]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E8EEE0] text-[#31463A]">
                 <MessageSquareHeart size={22} />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-[#302D2A]">System Validation & Examiner Feedback</h2>
+                <h2 className="text-lg font-bold text-[#293B32]">System Validation & Examiner Feedback</h2>
                 <p className="text-xs text-[#77716B]">Submit research validation. Live reviews rotate automatically below.</p>
               </div>
             </div>
@@ -483,7 +483,7 @@ function Dashboard() {
             <div className="mt-6 grid gap-8 lg:grid-cols-2">
               {/* Feedback Form */}
               <form onSubmit={handleFeedbackSubmit} className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#7C6CF2]">Submit New Validation Entry</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#31463A]">Submit New Validation Entry</p>
                 
                 <div>
                   <label className="mb-1 block text-xs font-medium text-[#625E59]">Your Name / Examiner Name</label>
@@ -494,7 +494,7 @@ function Dashboard() {
                       value={feedbackName}
                       onChange={(e) => setFeedbackName(e.target.value)}
                       placeholder="e.g., Prof. Sharma / External Examiner"
-                      className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] pl-10 pr-4 py-3 text-sm text-[#302D2A] outline-none transition focus:border-[#7C6CF2]"
+                      className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] pl-10 pr-4 py-3 text-sm text-[#293B32] outline-none transition focus:border-[#31463A]"
                     />
                   </div>
                 </div>
@@ -505,7 +505,7 @@ function Dashboard() {
                     <select
                       value={feedbackAccuracy}
                       onChange={(e) => setFeedbackAccuracy(e.target.value)}
-                      className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] px-4 py-3 text-sm text-[#302D2A] outline-none transition focus:border-[#7C6CF2]"
+                      className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] px-4 py-3 text-sm text-[#293B32] outline-none transition focus:border-[#31463A]"
                     >
                       <option value="Very Accurate">Very Accurate</option>
                       <option value="Moderately Accurate">Moderately Accurate</option>
@@ -541,14 +541,14 @@ function Dashboard() {
                     onChange={(e) => setFeedbackComment(e.target.value)}
                     placeholder="Enter examiner remarks or feedback on system credibility..."
                     rows={2}
-                    className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] p-3 text-sm text-[#302D2A] outline-none transition focus:border-[#7C6CF2]"
+                    className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] p-3 text-sm text-[#293B32] outline-none transition focus:border-[#31463A]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submittingFeedback}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#7C6CF2] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6E5EE5] disabled:opacity-65"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#31463A] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#405B49] disabled:opacity-65"
                 >
                   {submittingFeedback ? (
                     <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -563,7 +563,7 @@ function Dashboard() {
               {/* Animated Carousel Display Box */}
               <div className="flex flex-col rounded-2xl border border-[#EFEAE2] bg-[#FAFAF8] p-5">
                 <div className="flex items-center justify-between border-b border-[#EFEAE2] pb-3 mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#7C6CF2]">Live Validation Feed</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#31463A]">Live Validation Feed</span>
                   <span className="rounded-full bg-[#E8F8F5] px-2.5 py-0.5 text-[10px] font-bold text-[#116466]">
                     {feedbackQueue.length} Active Records
                   </span>
@@ -582,10 +582,10 @@ function Dashboard() {
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0EDFF] text-xs font-bold text-[#7C6CF2]">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E8EEE0] text-xs font-bold text-[#31463A]">
                               <User size={13} />
                             </span>
-                            <h3 className="text-sm font-bold text-[#302D2A]">{feedbackQueue[activeFeedbackIndex]?.name}</h3>
+                            <h3 className="text-sm font-bold text-[#293B32]">{feedbackQueue[activeFeedbackIndex]?.name}</h3>
                           </div>
                           <div className="flex items-center gap-1 text-[#E65100]">
                             <Star size={14} fill="currentColor" />
@@ -614,7 +614,7 @@ function Dashboard() {
                     {feedbackQueue.map((_, i) => (
                       <div 
                         key={i} 
-                        className={`h-1.5 rounded-full transition-all duration-300 ${i === activeFeedbackIndex ? "w-4 bg-[#7C6CF2]" : "w-1.5 bg-[#D5D0C5]"}`} 
+                        className={`h-1.5 rounded-full transition-all duration-300 ${i === activeFeedbackIndex ? "w-4 bg-[#31463A]" : "w-1.5 bg-[#D5D0C5]"}`} 
                       />
                     ))}
                   </div>
@@ -631,7 +631,7 @@ function Dashboard() {
                   <Award size={22} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#302D2A]">Writing Streak & Milestone Badges</h2>
+                  <h2 className="text-lg font-bold text-[#293B32]">Writing Streak & Milestone Badges</h2>
                   <p className="text-xs text-[#77716B]">Consistent daily reflections unlock special milestone badges.</p>
                 </div>
               </div>
@@ -652,7 +652,7 @@ function Dashboard() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-[#302D2A]">{badge.title}</h3>
+                        <h3 className="text-sm font-bold text-[#293B32]">{badge.title}</h3>
                         {isUnlocked && <span className="rounded-full bg-[#E65100] px-1.5 py-0.5 text-[9px] font-bold text-white">Unlocked</span>}
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-[#77716B]">{badge.description}</p>
@@ -677,7 +677,7 @@ function Dashboard() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F8F5] text-[#116466]"><Info size={22} /></div>
                 <button onClick={() => setShowInfoModal(null)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl bg-[#F7F5F0] text-[#77716B]"><X size={17} /></button>
               </div>
-              <h2 className="mt-5 text-xl font-bold text-[#302D2A]">
+              <h2 className="mt-5 text-xl font-bold text-[#293B32]">
                 {showInfoModal === "sprout" && "About Sprout, Your Companion"}
                 {showInfoModal === "spectrum" && "Emotional Spectrum Scale"}
               </h2>
@@ -686,7 +686,7 @@ function Dashboard() {
                 {showInfoModal === "spectrum" && "The spectrum is an approximate reflection aid from NoteVault’s locally trained emotion model. It is not a diagnosis, and you can disagree with its reading."}
               </p>
               <div className="mt-7 flex justify-end">
-                <button onClick={() => setShowInfoModal(null)} className="cursor-pointer rounded-xl bg-[#292726] px-5 py-2.5 text-sm font-medium text-white">Got it</button>
+                <button onClick={() => setShowInfoModal(null)} className="cursor-pointer rounded-xl bg-[#24342C] px-5 py-2.5 text-sm font-medium text-white">Got it</button>
               </div>
             </motion.div>
           </div>
@@ -701,7 +701,7 @@ function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9B948C]">New reflection</p>
-                  <h2 className="mt-2 text-2xl font-bold text-[#302D2A]">Guided Reflection</h2>
+                  <h2 className="mt-2 text-2xl font-bold text-[#293B32]">Guided Reflection</h2>
                 </div>
                 <button onClick={resetEditor} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-[#F7F5F0] text-[#77716B]"><X size={18} /></button>
               </div>
@@ -709,37 +709,37 @@ function Dashboard() {
               <div className="mt-7 space-y-5 max-h-[65vh] overflow-y-auto pr-1">
                 <div>
                   <label className="mb-2 block text-sm font-medium text-[#625E59]">Title</label>
-                  <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Give your thoughts a title" autoFocus className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#302D2A] outline-none transition focus:border-[#B9AEF6] focus:ring-4 focus:ring-[#EEEAFE]" />
+                  <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Give your thoughts a title" autoFocus className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#293B32] outline-none transition focus:border-[#B9AEF6] focus:ring-4 focus:ring-[#EEEAFE]" />
                 </div>
 
                 <div className="flex items-center justify-between rounded-xl bg-[#F4F1EA] p-1.5 border border-[#E6E1D6]">
-                  <button type="button" onClick={() => setWriteMode("guided")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "guided" ? "bg-white text-[#302D2A] shadow-sm" : "text-[#77716B]"}`}>Guided Flow</button>
-                  <button type="button" onClick={() => setWriteMode("plain")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "plain" ? "bg-white text-[#302D2A] shadow-sm" : "text-[#77716B]"}`}>Free Journaling</button>
+                  <button type="button" onClick={() => setWriteMode("guided")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "guided" ? "bg-white text-[#293B32] shadow-sm" : "text-[#77716B]"}`}>Guided Flow</button>
+                  <button type="button" onClick={() => setWriteMode("plain")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "plain" ? "bg-white text-[#293B32] shadow-sm" : "text-[#77716B]"}`}>Free Journaling</button>
                 </div>
 
                 {writeMode === "plain" ? (
                   <div>
                     <label className="mb-2 block text-sm font-medium text-[#625E59]">Your Thoughts</label>
-                    <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Write freely whatever is on your mind..." rows={9} className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#302D2A] outline-none" />
+                    <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Write freely whatever is on your mind..." rows={9} className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#293B32] outline-none" />
                   </div>
                 ) : (
                   <div className="space-y-4 rounded-2xl bg-[#F9F7F3] p-4 border border-[#EAE5DC]">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#77716B]">Gentle Decompression Guide</p>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">1. What situation or burden is on your mind?</label>
-                      <input type="text" value={situation} onChange={(e) => setSituation(e.target.value)} placeholder="e.g., Exhausted from constant deadlines" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <input type="text" value={situation} onChange={(e) => setSituation(e.target.value)} placeholder="e.g., Exhausted from constant deadlines" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">2. What heavy thoughts are running through your head?</label>
-                      <input type="text" value={negativeThought} onChange={(e) => setNegativeThought(e.target.value)} placeholder="e.g., I'm falling behind everyone else" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <input type="text" value={negativeThought} onChange={(e) => setNegativeThought(e.target.value)} placeholder="e.g., I'm falling behind everyone else" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">3. Let's look at this gently. Is this an absolute fact or a passing feeling?</label>
-                      <textarea value={reframing} onChange={(e) => setReframing(e.target.value)} placeholder="Write down a kinder, more balanced perspective..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <textarea value={reframing} onChange={(e) => setReframing(e.target.value)} placeholder="Write down a kinder, more balanced perspective..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">4. What is one ultra-small act of self-kindness you can offer yourself?</label>
-                      <textarea value={actionPlan} onChange={(e) => setActionPlan(e.target.value)} placeholder="e.g., Drink water, close my eyes for 5 minutes..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <textarea value={actionPlan} onChange={(e) => setActionPlan(e.target.value)} placeholder="e.g., Drink water, close my eyes for 5 minutes..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                   </div>
                 )}
@@ -750,7 +750,7 @@ function Dashboard() {
                 <button
                   onClick={createNewNote}
                   disabled={savingNote}
-                  className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#7C6CF2] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6E5EE5] disabled:opacity-60"
+                  className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#31463A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#405B49] disabled:opacity-60"
                 >
                   {savingNote ? (
                     <>

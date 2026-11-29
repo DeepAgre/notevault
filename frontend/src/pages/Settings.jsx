@@ -216,9 +216,9 @@ function Settings() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#FFFDF8]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#F2F0EA]">
         <div className="flex items-center gap-3 text-sm text-[#77716B]">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#7C6CF2]" />
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
           <span>Loading your settings...</span>
         </div>
       </div>
@@ -226,7 +226,7 @@ function Settings() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#292726] pb-20">
+    <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-20">
       <div className="pointer-events-none fixed -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#D9F5FF] blur-3xl opacity-60" />
       <div className="pointer-events-none fixed -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#F0E5FF] blur-3xl opacity-60" />
 
@@ -234,10 +234,10 @@ function Settings() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col">
           <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C6CF2] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#31463A] text-white shadow-sm">
               <FileText size={20} />
             </div>
-            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#7C6CF2]">Vault</span></span>
+            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#31463A]">Vault</span></span>
           </button>
 
           <div className="mt-10 space-y-1.5">
@@ -257,7 +257,7 @@ function Settings() {
             <button onClick={() => navigate("/resources")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
               <BookOpen size={18} /> Wellness Resources
             </button>
-            <button onClick={() => navigate("/settings")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]">
+            <button onClick={() => navigate("/settings")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]">
               <SettingsIcon size={18} /> Settings
             </button>
             <button onClick={() => navigate("/about")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
@@ -277,10 +277,10 @@ function Settings() {
           {/* Mobile top bar */}
           <div className="mb-6 flex items-center justify-between md:hidden" ref={mobileMenuRef}>
             <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C6CF2] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#31463A] text-white">
                 <FileText size={18} />
               </div>
-              <span className="font-bold">Note<span className="text-[#7C6CF2]">Vault</span></span>
+              <span className="font-bold">Note<span className="text-[#31463A]">Vault</span></span>
             </button>
             <button onClick={() => setShowMobileMenu((prev) => !prev)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E3DB] bg-white text-[#625E59]">
               {showMobileMenu ? <X size={19} /> : <Menu size={19} />}
@@ -295,7 +295,7 @@ function Settings() {
                     <button onClick={() => navigate("/wellness-arcade")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Sparkles size={18} /> Wellness Arcade</button>
                     <button onClick={() => navigate("/trash")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Trash2 size={18} /> Trash ({stats.trash_notes})</button>
                     <button onClick={() => navigate("/resources")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><BookOpen size={18} /> Wellness Resources</button>
-                    <button onClick={() => navigate("/settings")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]"><SettingsIcon size={18} /> Settings</button>
+                    <button onClick={() => navigate("/settings")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]"><SettingsIcon size={18} /> Settings</button>
                     <button onClick={() => navigate("/about")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Info size={18} /> About NoteVault</button>
                     <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#A35A62] hover:bg-[#FFF0F1]"><LogOut size={18} /> Logout</button>
                   </div>
@@ -308,10 +308,10 @@ function Settings() {
             {/* Header */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <div className="flex items-center gap-3">
-                <div className="h-2 w-2 rounded-full bg-[#7C6CF2]" />
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#7C6CF2]">Account</p>
+                <div className="h-2 w-2 rounded-full bg-[#31463A]" />
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#31463A]">Account</p>
               </div>
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#302D2A] md:text-5xl">Settings</h1>
+              <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#293B32] md:text-5xl">Settings</h1>
               <p className="mt-3 max-w-xl text-[#77716B]">Manage your NoteVault account and preferences.</p>
             </motion.div>
 
@@ -319,13 +319,13 @@ function Settings() {
             <motion.section initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-10 overflow-hidden rounded-3xl border border-[#EEE9E1] bg-white shadow-sm">
               <div className="border-b border-[#EEE9E1] p-6 md:p-8">
                 <div className="flex items-center gap-5">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#F0EDFF] text-2xl font-bold text-[#6657D8] ring-1 ring-[#DDD6FA]">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#E8EEE0] text-2xl font-bold text-[#50694A] ring-1 ring-[#DDD6FA]">
                     {profile?.username?.charAt(0)?.toUpperCase() || "U"}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <UserRound size={18} className="text-[#7C6CF2]" />
-                      <h2 className="text-xl font-semibold text-[#302D2A]">Profile</h2>
+                      <UserRound size={18} className="text-[#31463A]" />
+                      <h2 className="text-xl font-semibold text-[#293B32]">Profile</h2>
                     </div>
                     <p className="mt-1 text-sm text-[#77716B]">Your account information</p>
                   </div>
@@ -347,7 +347,7 @@ function Settings() {
             {/* Data */}
             <motion.section initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-6 rounded-3xl border border-[#EEE9E1] bg-white p-6 shadow-sm md:p-8">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0EDFF] text-[#6657D8]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8EEE0] text-[#50694A]">
                   <Database size={20} />
                 </div>
                 <div>
@@ -421,7 +421,7 @@ function Settings() {
           <motion.div initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-[30px] border border-[#EEE9E1] bg-white p-7 shadow-2xl md:p-8">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7C6CF2]">Export</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#31463A]">Export</p>
                 <h2 className="mt-2 text-2xl font-bold text-slate-900">Export your notes</h2>
                 <p className="mt-2 text-sm text-slate-500">Choose a format for your notes.</p>
               </div>
@@ -433,7 +433,7 @@ function Settings() {
             <div className="mt-7 space-y-3">
               <button disabled={exporting} onClick={() => exportNotes("txt")} className="group flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#EEE9E1] bg-[#FCFBF8] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#D8D1FA] hover:bg-[#F7F5FF] hover:shadow-sm disabled:cursor-not-allowed disabled:opacity-50">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EDFF] text-[#6657D8]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEE0] text-[#50694A]">
                     <FileText size={19} />
                   </div>
                   <div>
@@ -446,7 +446,7 @@ function Settings() {
 
               <button disabled={exporting} onClick={() => exportNotes("docx")} className="group flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#EEE9E1] bg-[#FCFBF8] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#D8D1FA] hover:bg-[#F7F5FF] hover:shadow-sm disabled:cursor-not-allowed disabled:opacity-50">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EDFF] text-[#6657D8]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEE0] text-[#50694A]">
                     <FileText size={19} />
                   </div>
                   <div>
@@ -459,7 +459,7 @@ function Settings() {
 
               <button disabled={exporting} onClick={() => exportNotes("json")} className="group flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#EEE9E1] bg-[#FCFBF8] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#D8D1FA] hover:bg-[#F7F5FF] hover:shadow-sm disabled:cursor-not-allowed disabled:opacity-50">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EDFF] text-[#6657D8]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEE0] text-[#50694A]">
                     <Database size={19} />
                   </div>
                   <div>

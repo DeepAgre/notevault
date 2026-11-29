@@ -155,7 +155,7 @@ function WellnessArcade() {
       id: i,
       x: (Math.random() - 0.5) * 600,
       y: (Math.random() - 0.5) * 500 - 100,
-      color: ["#7C6CF2", "#38bdf8", "#34d399", "#fbbf24", "#f472b6"][Math.floor(Math.random() * 5)],
+      color: ["#31463A", "#38bdf8", "#34d399", "#fbbf24", "#f472b6"][Math.floor(Math.random() * 5)],
       size: Math.random() * 10 + 6,
       rotate: Math.random() * 360,
     }));
@@ -198,9 +198,9 @@ function WellnessArcade() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#FFFDF8]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#F2F0EA]">
         <div className="flex items-center gap-3 text-sm text-[#77716B]">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#7C6CF2]" />
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
           <span>Opening wellness sanctuary...</span>
         </div>
       </div>
@@ -208,7 +208,7 @@ function WellnessArcade() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#292726] pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-24 relative overflow-hidden">
       {/* Confetti Explosion Burst */}
       {confettiParticles.map((p) => (
         <motion.div
@@ -237,10 +237,10 @@ function WellnessArcade() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col">
           <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C6CF2] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#31463A] text-white shadow-sm">
               <FileText size={20} />
             </div>
-            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#7C6CF2]">Vault</span></span>
+            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#31463A]">Vault</span></span>
           </button>
 
           <div className="mt-10 space-y-1.5">
@@ -250,7 +250,7 @@ function WellnessArcade() {
             <button onClick={() => navigate("/reflections")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
               <FileText size={18} /> Reflections Vault
             </button>
-            <button onClick={() => navigate("/wellness-arcade")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]">
+            <button onClick={() => navigate("/wellness-arcade")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]">
               <Sparkles size={18} /> Wellness Arcade
             </button>
             <button onClick={() => navigate("/trash")} className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
@@ -280,10 +280,10 @@ function WellnessArcade() {
           {/* Mobile top bar */}
           <div className="mb-6 flex items-center justify-between md:hidden" ref={mobileMenuRef}>
             <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C6CF2] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#31463A] text-white">
                 <FileText size={18} />
               </div>
-              <span className="font-bold">Note<span className="text-[#7C6CF2]">Vault</span></span>
+              <span className="font-bold">Note<span className="text-[#31463A]">Vault</span></span>
             </button>
             <button onClick={() => setShowMobileMenu((prev) => !prev)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E3DB] bg-white text-[#625E59]">
               {showMobileMenu ? <X size={19} /> : <Menu size={19} />}
@@ -295,7 +295,7 @@ function WellnessArcade() {
                   <div className="space-y-2">
                     <button onClick={() => navigate("/dashboard")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Compass size={18} /> Sanctuary Hub</button>
                     <button onClick={() => navigate("/reflections")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><FileText size={18} /> Reflections Vault</button>
-                    <button onClick={() => navigate("/wellness-arcade")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]"><Sparkles size={18} /> Wellness Arcade</button>
+                    <button onClick={() => navigate("/wellness-arcade")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]"><Sparkles size={18} /> Wellness Arcade</button>
                     <button onClick={() => navigate("/trash")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Trash2 size={18} /> Trash ({stats.trash_notes})</button>
                     <button onClick={() => navigate("/resources")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><BookOpen size={18} /> Wellness Resources</button>
                     <button onClick={() => navigate("/settings")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Settings size={18} /> Settings</button>
@@ -330,7 +330,7 @@ function WellnessArcade() {
             {gameLoading ? (
               <div className="flex min-h-[350px] items-center justify-center rounded-[32px] border border-[#E7E2D9] bg-white/60">
                 <div className="flex items-center gap-3 text-sm text-[#77716B]">
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#7C6CF2]" />
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
                   <span>Loading activity module...</span>
                 </div>
               </div>
@@ -378,21 +378,21 @@ function WellnessArcade() {
             ) : (
               /* Active Game Renderer */
               <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="rounded-[32px] border border-[#E7E2D9] bg-white p-7 shadow-sm md:p-10">
-                <button onClick={() => { stopBreathingSession(); setActiveGame(null); }} className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#7C6CF2] transition hover:opacity-80">
+                <button onClick={() => { stopBreathingSession(); setActiveGame(null); }} className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#31463A] transition hover:opacity-80">
                   <ArrowLeft size={17} /> Back to Arcade
                 </button>
 
                 {/* GAME 1: BREATHING POD */}
                 {activeGame === "breathing" && (
                   <div className="mt-8 flex flex-col items-center text-center">
-                    <h2 className="text-2xl font-bold text-[#302D2A]">Quiet Space Breathing Pod</h2>
+                    <h2 className="text-2xl font-bold text-[#293B32]">Quiet Space Breathing Pod</h2>
                     <p className="mt-2 text-sm text-[#77716B]">Follow the rhythm of the circle. Inhale as it expands, hold, and exhale as it contracts.</p>
 
-                    <div className="relative my-12 flex h-60 w-60 items-center justify-center rounded-full bg-[#F0EDFF]">
+                    <div className="relative my-12 flex h-60 w-60 items-center justify-center rounded-full bg-[#E8EEE0]">
                       <motion.div
                         animate={{
                           scale: breathState === "Inhale" ? 1.35 : breathState === "Exhale" ? 0.85 : 1.1,
-                          backgroundColor: breathState === "Inhale" ? "#7C6CF2" : breathState === "Hold" ? "#A397F7" : "#B8AEF8",
+                          backgroundColor: breathState === "Inhale" ? "#31463A" : breathState === "Hold" ? "#A397F7" : "#B8AEF8",
                         }}
                         transition={{ duration: 4, ease: "easeInOut" }}
                         className="absolute h-40 w-40 rounded-full shadow-lg"
@@ -405,7 +405,7 @@ function WellnessArcade() {
 
                     <div className="flex gap-3">
                       {breathState === "Ready" ? (
-                        <button onClick={startBreathingSession} className="cursor-pointer rounded-2xl bg-[#7C6CF2] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#6E5EE5]">
+                        <button onClick={startBreathingSession} className="cursor-pointer rounded-2xl bg-[#31463A] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#405B49]">
                           Start Session
                         </button>
                       ) : (
@@ -422,7 +422,7 @@ function WellnessArcade() {
                   <div className="mt-6">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                       <div>
-                        <h2 className="text-2xl font-bold text-[#302D2A]">Micro-Resilience Quests</h2>
+                        <h2 className="text-2xl font-bold text-[#293B32]">Micro-Resilience Quests</h2>
                         <p className="mt-1 text-sm text-[#77716B]">Check off small actions to build psychological momentum and emotional energy.</p>
                       </div>
                       <span className="rounded-full bg-[#EAFBF7] px-4 py-1.5 text-xs font-semibold text-[#1B8062] w-fit">
@@ -431,16 +431,16 @@ function WellnessArcade() {
                     </div>
 
                     {/* TOP PROMINENT CELEBRATION BUTTON (GUARANTEED NO SCROLL NEEDED) */}
-                    <div className="mt-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#F0EDFF] to-[#EAFBF7] p-4 border border-[#D4CFF5]">
+                    <div className="mt-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#E8EEE0] to-[#EAFBF7] p-4 border border-[#D4CFF5]">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#6657D8]">Ready to celebrate?</p>
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#50694A]">Ready to celebrate?</p>
                         <p className="text-xs text-[#625E59]">Click anytime to test your reward and trigger confetti!</p>
                       </div>
                       <motion.button
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => triggerCelebration("quests")}
-                        className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#7C6CF2] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#6E5EE5]"
+                        className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#31463A] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#405B49]"
                       >
                         <PartyPopper size={15} /> Celebrate Now 🎉
                       </motion.button>
@@ -453,7 +453,7 @@ function WellnessArcade() {
                             <div className={`flex h-6 w-6 items-center justify-center rounded-lg border transition ${quest.completed ? "border-[#1B8062] bg-[#1B8062] text-white" : "border-[#C4BFA6] bg-white"}`}>
                               {quest.completed && <CheckCircle2 size={16} />}
                             </div>
-                            <span className={`text-sm font-medium ${quest.completed ? "text-[#77716B] line-through" : "text-[#302D2A]"}`}>{quest.title}</span>
+                            <span className={`text-sm font-medium ${quest.completed ? "text-[#77716B] line-through" : "text-[#293B32]"}`}>{quest.title}</span>
                           </div>
                           <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#77716B] border border-[#EFEAE2]">{quest.category}</span>
                         </div>
@@ -465,12 +465,12 @@ function WellnessArcade() {
                 {/* GAME 3: GRATITUDE SCAVENGER HUNT */}
                 {activeGame === "gratitude" && (
                   <div className="mt-6 flex flex-col items-center text-center">
-                    <h2 className="text-2xl font-bold text-[#302D2A]">Gratitude Scavenger Hunt</h2>
+                    <h2 className="text-2xl font-bold text-[#293B32]">Gratitude Scavenger Hunt</h2>
                     <p className="mt-2 text-sm text-[#77716B]">Shift focus away from internal stress by grounding yourself in your immediate environment.</p>
 
                     <div className="my-8 w-full max-w-lg rounded-[28px] border border-[#F7BED5] bg-[#FFDDEB]/40 p-8 shadow-sm">
                       <p className="text-xs font-semibold uppercase tracking-widest text-[#A63D67]">Prompt Challenge ({gratitudeIndex + 1} of {gratitudePrompts.length})</p>
-                      <p className="mt-4 text-lg font-medium leading-8 text-[#302D2A]">{gratitudePrompts[gratitudeIndex]}</p>
+                      <p className="mt-4 text-lg font-medium leading-8 text-[#293B32]">{gratitudePrompts[gratitudeIndex]}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-center gap-3">
@@ -498,7 +498,7 @@ function WellnessArcade() {
                 <HeartHandshake size={32} />
               </div>
 
-              <h2 className="mt-6 text-2xl font-bold text-[#302D2A]">{celebrationData.title}</h2>
+              <h2 className="mt-6 text-2xl font-bold text-[#293B32]">{celebrationData.title}</h2>
               
               <div className="mt-4 rounded-2xl bg-[#FAFAF8] p-5 border border-[#EFEAE2] text-left">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#116466] mb-1">Mindset Growth Advice</p>
@@ -521,7 +521,7 @@ function WellnessArcade() {
                 </button>
                 <button
                   onClick={() => setShowCelebrationModal(false)}
-                  className="flex-1 cursor-pointer rounded-2xl bg-[#7C6CF2] py-3 text-sm font-semibold text-white shadow-md hover:bg-[#6E5EE5]"
+                  className="flex-1 cursor-pointer rounded-2xl bg-[#31463A] py-3 text-sm font-semibold text-white shadow-md hover:bg-[#405B49]"
                 >
                   Continue Sanctuary
                 </button>

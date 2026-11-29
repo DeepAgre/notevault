@@ -278,9 +278,9 @@ function Reflections() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#FFFDF8]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#F2F0EA]">
         <div className="flex items-center gap-3 text-sm text-[#77716B]">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#7C6CF2]" />
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
           <span>Opening reflections archive...</span>
         </div>
       </div>
@@ -288,7 +288,7 @@ function Reflections() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#292726] pb-16">
+    <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-16">
       <div className="pointer-events-none fixed -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#D9F5FF] blur-3xl opacity-60" />
       <div className="pointer-events-none fixed -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#F0E5FF] blur-3xl opacity-60" />
 
@@ -296,17 +296,17 @@ function Reflections() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col">
           <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-3 px-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C6CF2] text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#31463A] text-white shadow-sm">
               <FileText size={20} />
             </div>
-            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#7C6CF2]">Vault</span></span>
+            <span className="text-xl font-bold tracking-tight">Note<span className="text-[#31463A]">Vault</span></span>
           </button>
 
           <div className="mt-10 space-y-1.5">
             <button onClick={() => navigate("/dashboard")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
               <Compass size={18} /> Sanctuary Hub
             </button>
-            <button onClick={() => navigate("/reflections")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]">
+            <button onClick={() => navigate("/reflections")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]">
               <FileText size={18} /> Reflections Vault
             </button>
             <button onClick={() => navigate("/wellness-arcade")} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]">
@@ -339,10 +339,10 @@ function Reflections() {
           {/* Mobile top bar */}
           <div className="mb-6 flex items-center justify-between md:hidden" ref={mobileMenuRef}>
             <button onClick={() => navigate("/dashboard")} className="flex cursor-pointer items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C6CF2] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#31463A] text-white">
                 <FileText size={18} />
               </div>
-              <span className="font-bold">Note<span className="text-[#7C6CF2]">Vault</span></span>
+              <span className="font-bold">Note<span className="text-[#31463A]">Vault</span></span>
             </button>
             <button onClick={() => setShowMobileMenu((prev) => !prev)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E8E3DB] bg-white text-[#625E59]">
               {showMobileMenu ? <X size={19} /> : <Menu size={19} />}
@@ -353,7 +353,7 @@ function Reflections() {
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="absolute left-4 right-4 top-16 z-50 rounded-3xl border border-[#E9E5DD] bg-white p-4 shadow-xl md:hidden">
                   <div className="space-y-2">
                     <button onClick={() => navigate("/dashboard")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Compass size={18} /> Sanctuary Hub</button>
-                    <button onClick={() => navigate("/reflections")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#F0EDFF] text-[#6657D8]"><FileText size={18} /> Reflections Vault</button>
+                    <button onClick={() => navigate("/reflections")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium bg-[#E8EEE0] text-[#50694A]"><FileText size={18} /> Reflections Vault</button>
                     <button onClick={() => navigate("/wellness-arcade")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Sparkles size={18} /> Wellness Arcade</button>
                     <button onClick={() => navigate("/trash")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><Trash2 size={18} /> Trash ({stats.trash_notes})</button>
                     <button onClick={() => navigate("/resources")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#77716B] hover:bg-[#F7F5F0]"><BookOpen size={18} /> Wellness Resources</button>
@@ -370,13 +370,13 @@ function Reflections() {
           <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-sm font-medium text-[#8C857D]">Archive & Search</p>
-              <h1 className="mt-1 text-4xl font-bold tracking-tight text-[#292726] md:text-5xl">Reflections Vault</h1>
+              <h1 className="mt-1 text-4xl font-bold tracking-tight text-[#24342C] md:text-5xl">Reflections Vault</h1>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <div className="relative min-w-0 sm:w-72">
                 <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#A7A097]" />
-                <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search reflections" className="w-full rounded-2xl border border-[#E7E2D9] bg-white/80 py-3.5 pl-11 pr-4 text-sm text-[#292726] outline-none transition focus:border-[#B8AEF8] focus:ring-4 focus:ring-[#EEEAFE]" />
+                <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search reflections" className="w-full rounded-2xl border border-[#E7E2D9] bg-white/80 py-3.5 pl-11 pr-4 text-sm text-[#24342C] outline-none transition focus:border-[#B8AEF8] focus:ring-4 focus:ring-[#EEEAFE]" />
               </div>
 
               <div className="relative w-full sm:w-auto">
@@ -392,12 +392,12 @@ function Reflections() {
           {/* Action Row & Filters */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <button onClick={() => setActiveFilter("all")} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === "all" ? "bg-[#7C6CF2] text-white" : "bg-white border border-[#E7E2D9] text-[#77716B]"}`}>All ({stats.total_notes})</button>
-              <button onClick={() => setActiveFilter("pinned")} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === "pinned" ? "bg-[#7C6CF2] text-white" : "bg-white border border-[#E7E2D9] text-[#77716B]"}`}>Pinned ({stats.pinned_notes})</button>
-              <button onClick={() => setActiveFilter("favorite")} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === "favorite" ? "bg-[#7C6CF2] text-white" : "bg-white border border-[#E7E2D9] text-[#77716B]"}`}>Favorites ({stats.favorite_notes})</button>
+              <button onClick={() => setActiveFilter("all")} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === "all" ? "bg-[#31463A] text-white" : "bg-white border border-[#E7E2D9] text-[#77716B]"}`}>All ({stats.total_notes})</button>
+              <button onClick={() => setActiveFilter("pinned")} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === "pinned" ? "bg-[#31463A] text-white" : "bg-white border border-[#E7E2D9] text-[#77716B]"}`}>Pinned ({stats.pinned_notes})</button>
+              <button onClick={() => setActiveFilter("favorite")} className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === "favorite" ? "bg-[#31463A] text-white" : "bg-white border border-[#E7E2D9] text-[#77716B]"}`}>Favorites ({stats.favorite_notes})</button>
             </div>
 
-            <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} onClick={openCreateModal} className="flex cursor-pointer items-center gap-2 rounded-2xl bg-[#7C6CF2] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#7C6CF2]/20 transition hover:bg-[#6E5EE5]">
+            <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} onClick={openCreateModal} className="flex cursor-pointer items-center gap-2 rounded-2xl bg-[#31463A] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#31463A]/20 transition hover:bg-[#405B49]">
               <Plus size={18} /> New reflection
             </motion.button>
           </div>
@@ -406,10 +406,10 @@ function Reflections() {
           <section className="mt-8">
             {filteredNotes.length === 0 ? (
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[330px] flex-col items-center justify-center rounded-[32px] border border-dashed border-[#DDD7CD] bg-white px-6 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0EDFF] text-[#7C6CF2]"><FileText size={24} /></div>
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8EEE0] text-[#31463A]"><FileText size={24} /></div>
                 <h2 className="mt-5 text-lg font-semibold text-[#3C3834]">{searchQuery ? "No reflections found" : "No reflections yet"}</h2>
                 {!searchQuery && (
-                  <button onClick={openCreateModal} className="mt-5 flex cursor-pointer items-center gap-2 rounded-xl bg-[#7C6CF2] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#6E5EE5]">
+                  <button onClick={openCreateModal} className="mt-5 flex cursor-pointer items-center gap-2 rounded-xl bg-[#31463A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#405B49]">
                     <Plus size={17} /> Create reflection
                   </button>
                 )}
@@ -428,7 +428,7 @@ function Reflections() {
                         <span className={`text-xs ${color.accent} opacity-70`}>{new Date(note.updated_at).toLocaleDateString()}</span>
                       </div>
 
-                      <h2 className="mt-7 break-words text-xl font-bold leading-tight text-[#302D2A]">{note.title}</h2>
+                      <h2 className="mt-7 break-words text-xl font-bold leading-tight text-[#293B32]">{note.title}</h2>
                       <p className="mt-4 line-clamp-6 text-sm leading-6 text-[#625B54]">{note.content}</p>
 
                       <div className="mt-auto flex items-center justify-between pt-7">
@@ -456,7 +456,7 @@ function Reflections() {
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9B948C]">Reflection</p>
-                  <h2 className="mt-3 break-words text-3xl font-bold tracking-tight text-[#302D2A]">{viewingNote.title}</h2>
+                  <h2 className="mt-3 break-words text-3xl font-bold tracking-tight text-[#293B32]">{viewingNote.title}</h2>
                   <p className="mt-3 text-xs text-[#A19A92]">Updated {new Date(viewingNote.updated_at).toLocaleString()}</p>
                 </div>
                 <button onClick={() => setViewingNote(null)} className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#F7F5F0] text-[#77716B]"><X size={18} /></button>
@@ -467,7 +467,7 @@ function Reflections() {
                 <p className="text-xs text-[#A19A92]">{viewingNote.content.trim().split(/\s+/).filter(Boolean).length} words</p>
                 <div className="flex gap-2">
                   <button onClick={() => startEditing(viewingNote)} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#E3DED6] bg-white px-4 py-2.5 text-sm font-medium text-[#625E59]"><Pencil size={16} /> Edit</button>
-                  <button onClick={() => setViewingNote(null)} className="cursor-pointer rounded-xl bg-[#292726] px-5 py-2.5 text-sm font-medium text-white">Close</button>
+                  <button onClick={() => setViewingNote(null)} className="cursor-pointer rounded-xl bg-[#24342C] px-5 py-2.5 text-sm font-medium text-white">Close</button>
                 </div>
               </div>
             </motion.div>
@@ -483,7 +483,7 @@ function Reflections() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9B948C]">{editingNoteId ? "Edit" : "New reflection"}</p>
-                  <h2 className="mt-2 text-2xl font-bold text-[#302D2A]">{editingNoteId ? "Edit reflection" : "Guided Reflection"}</h2>
+                  <h2 className="mt-2 text-2xl font-bold text-[#293B32]">{editingNoteId ? "Edit reflection" : "Guided Reflection"}</h2>
                 </div>
                 <button onClick={resetEditor} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-[#F7F5F0] text-[#77716B]"><X size={18} /></button>
               </div>
@@ -491,39 +491,39 @@ function Reflections() {
               <div className="mt-7 space-y-5 max-h-[65vh] overflow-y-auto pr-1">
                 <div>
                   <label className="mb-2 block text-sm font-medium text-[#625E59]">Title</label>
-                  <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Give your thoughts a title" autoFocus className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#302D2A] outline-none transition focus:border-[#B9AEF6] focus:ring-4 focus:ring-[#EEEAFE]" />
+                  <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Give your thoughts a title" autoFocus className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#293B32] outline-none transition focus:border-[#B9AEF6] focus:ring-4 focus:ring-[#EEEAFE]" />
                 </div>
 
                 {!editingNoteId && (
                   <div className="flex items-center justify-between rounded-xl bg-[#F4F1EA] p-1.5 border border-[#E6E1D6]">
-                    <button type="button" onClick={() => setWriteMode("guided")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "guided" ? "bg-white text-[#302D2A] shadow-sm" : "text-[#77716B]"}`}>Guided Flow</button>
-                    <button type="button" onClick={() => setWriteMode("plain")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "plain" ? "bg-white text-[#302D2A] shadow-sm" : "text-[#77716B]"}`}>Free Journaling</button>
+                    <button type="button" onClick={() => setWriteMode("guided")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "guided" ? "bg-white text-[#293B32] shadow-sm" : "text-[#77716B]"}`}>Guided Flow</button>
+                    <button type="button" onClick={() => setWriteMode("plain")} className={`flex-1 cursor-pointer rounded-lg py-2 text-xs font-semibold transition ${writeMode === "plain" ? "bg-white text-[#293B32] shadow-sm" : "text-[#77716B]"}`}>Free Journaling</button>
                   </div>
                 )}
 
                 {editingNoteId || writeMode === "plain" ? (
                   <div>
                     <label className="mb-2 block text-sm font-medium text-[#625E59]">Your Thoughts</label>
-                    <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Write freely whatever is on your mind..." rows={9} className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#302D2A] outline-none" />
+                    <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Write freely whatever is on your mind..." rows={9} className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] px-4 py-3.5 text-[#293B32] outline-none" />
                   </div>
                 ) : (
                   <div className="space-y-4 rounded-2xl bg-[#F9F7F3] p-4 border border-[#EAE5DC]">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#77716B]">Gentle Decompression Guide</p>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">1. What situation or burden is on your mind?</label>
-                      <input type="text" value={situation} onChange={(e) => setSituation(e.target.value)} placeholder="e.g., Exhausted from constant deadlines" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <input type="text" value={situation} onChange={(e) => setSituation(e.target.value)} placeholder="e.g., Exhausted from constant deadlines" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">2. What heavy thoughts are running through your head?</label>
-                      <input type="text" value={negativeThought} onChange={(e) => setNegativeThought(e.target.value)} placeholder="e.g., I'm falling behind everyone else" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <input type="text" value={negativeThought} onChange={(e) => setNegativeThought(e.target.value)} placeholder="e.g., I'm falling behind everyone else" className="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">3. Let's look at this gently. Is this an absolute fact or a passing feeling?</label>
-                      <textarea value={reframing} onChange={(e) => setReframing(e.target.value)} placeholder="Write down a kinder, more balanced perspective..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <textarea value={reframing} onChange={(e) => setReframing(e.target.value)} placeholder="Write down a kinder, more balanced perspective..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-[#625E59]">4. What is one ultra-small act of self-kindness you can offer yourself?</label>
-                      <textarea value={actionPlan} onChange={(e) => setActionPlan(e.target.value)} placeholder="e.g., Drink water, close my eyes for 5 minutes..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#302D2A] outline-none" />
+                      <textarea value={actionPlan} onChange={(e) => setActionPlan(e.target.value)} placeholder="e.g., Drink water, close my eyes for 5 minutes..." rows={3} className="w-full resize-none rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm text-[#293B32] outline-none" />
                     </div>
                   </div>
                 )}
@@ -534,7 +534,7 @@ function Reflections() {
                 <button
                   onClick={editingNoteId ? updateNote : createNewNote}
                   disabled={savingNote}
-                  className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#7C6CF2] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6E5EE5] disabled:opacity-60"
+                  className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#31463A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#405B49] disabled:opacity-60"
                 >
                   {savingNote ? (
                     <>
@@ -559,7 +559,7 @@ function Reflections() {
           <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#3D3940]/30 p-4 backdrop-blur-sm">
             <motion.div initial={{ opacity: 0, scale: 0.97, y: 15 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md rounded-[30px] bg-white p-7 shadow-2xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF0F2] text-[#B85D69]"><Trash2 size={21} /></div>
-              <h2 className="mt-5 text-xl font-bold text-[#302D2A]">Move to trash?</h2>
+              <h2 className="mt-5 text-xl font-bold text-[#293B32]">Move to trash?</h2>
               <p className="mt-2 text-sm leading-6 text-[#77716B]">"{noteToDelete.title}" will be safely tucked away.</p>
               <div className="mt-7 flex justify-end gap-2">
                 <button onClick={() => setNoteToDelete(null)} className="cursor-pointer rounded-xl px-5 py-3 text-sm font-medium text-[#77716B]">Cancel</button>
