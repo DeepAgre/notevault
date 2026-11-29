@@ -308,10 +308,21 @@ function WellnessArcade() {
           </div>
 
           {/* Header */}
-          <header className="flex flex-col gap-2">
-            <p className="text-sm font-medium text-[#8C857D]">Interactive Decompression</p>
-            <h1 className="text-4xl font-bold tracking-tight text-[#292726] md:text-5xl">Wellness Arcade</h1>
-            <p className="text-sm text-[#77716B]">Engage in science-backed mini-activities designed to lower stress, build resilience, and ground your focus.</p>
+          <header className="relative overflow-hidden rounded-[30px] bg-[#293b32] px-7 py-8 text-white shadow-[0_24px_60px_rgba(31,48,37,.16)] md:px-10 md:py-10">
+            <div className="pointer-events-none absolute -right-12 -top-32 h-80 w-80 rounded-full border border-white/10" />
+            <div className="pointer-events-none absolute -right-2 -top-24 h-64 w-64 rounded-full border border-white/10" />
+            <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#c8f169]"><Sparkles size={14} /> Interactive decompression · chapter 01</p>
+                <h1 className="mt-4 text-4xl font-black tracking-[-.07em] md:text-6xl">Wellness <span className="font-serif font-medium italic text-[#c8f169]">Arcade</span></h1>
+                <p className="mt-4 max-w-xl text-sm leading-6 text-white/65">Pick a small quest. Follow your own pace. Leave with one lighter thought.</p>
+              </div>
+              <div className="relative flex items-center gap-3 self-start rounded-2xl border border-white/10 bg-white/5 px-4 py-3 md:self-auto">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#c8f169] text-[#293b32]"><Compass size={19} /></span>
+                <div><p className="text-[9px] font-bold uppercase tracking-[.17em] text-white/45">Your next move</p><p className="mt-1 text-xs font-semibold">Choose a trail</p></div>
+                <span className="ml-3 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-[#c8f169]">01 / 03</span>
+              </div>
+            </div>
           </header>
 
           {/* Main Area: Game Selector vs Active Game */}
@@ -324,40 +335,43 @@ function WellnessArcade() {
                 </div>
               </div>
             ) : activeGame === null ? (
-              <div className="grid gap-6 md:grid-cols-3">
+              <div className="mt-5 grid gap-5 md:grid-cols-3">
                 {/* Game Card 1 */}
-                <div className="group relative flex flex-col justify-between rounded-[28px] border border-[#F5E79B] bg-[#FFF4B8] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#dce6d0] bg-[#f5f7ed] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/70 text-[#9A7B00] shadow-sm"><Wind size={22} /></div>
-                    <h2 className="mt-5 text-xl font-bold text-[#302D2A]">Quiet Space Pod</h2>
-                    <p className="mt-2 text-sm leading-6 text-[#625B54]">A guided sensory breathing exercise to ground your focus and reduce physical tension instantly.</p>
+                    <div className="flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.19em] text-[#728460]">Trail 01</span><span className="rounded-full bg-white/70 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#728460]">2 min</span></div>
+                    <div className="mt-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dce8c9] text-[#536c43] shadow-sm"><Wind size={24} /></div>
+                    <h2 className="mt-5 text-2xl font-black tracking-[-.045em] text-[#27362d]">Quiet Space Pod</h2>
+                    <p className="mt-2 text-sm leading-6 text-[#687468]">A breathing rhythm to help you arrive in the present and soften physical tension.</p>
                   </div>
-                  <button onClick={() => selectGame("breathing")} className="mt-7 flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white/80 py-3 text-sm font-semibold text-[#9A7B00] shadow-sm transition hover:bg-white">
-                    <Play size={16} /> Launch Pod
+                  <button onClick={() => selectGame("breathing")} className="mt-7 flex cursor-pointer items-center justify-between rounded-xl bg-[#293b32] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#3c5545]">
+                    <span className="flex items-center gap-2"><Play size={15} /> Launch trail</span><ArrowLeft className="rotate-180" size={15} />
                   </button>
                 </div>
 
                 {/* Game Card 2 */}
-                <div className="group relative flex flex-col justify-between rounded-[28px] border border-[#AEE7F5] bg-[#CFF4FF] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#d9e5df] bg-[#eef4f0] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/70 text-[#08758E] shadow-sm"><Award size={22} /></div>
-                    <h2 className="mt-5 text-xl font-bold text-[#302D2A]">Micro-Resilience Quests</h2>
-                    <p className="mt-2 text-sm leading-6 text-[#625B54]">Complete small, positive daily self-care actions inspired by psychological resilience frameworks.</p>
+                    <div className="flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.19em] text-[#587568]">Trail 02</span><span className="rounded-full bg-white/70 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#587568]">4 quests</span></div>
+                    <div className="mt-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#d5e5dc] text-[#416758] shadow-sm"><Award size={24} /></div>
+                    <h2 className="mt-5 text-2xl font-black tracking-[-.045em] text-[#27362d]">Micro-Resilience</h2>
+                    <p className="mt-2 text-sm leading-6 text-[#687468]">Stack tiny actions into momentum. Choose what feels doable today.</p>
                   </div>
-                  <button onClick={() => selectGame("quests")} className="mt-7 flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white/80 py-3 text-sm font-semibold text-[#08758E] shadow-sm transition hover:bg-white">
-                    <Play size={16} /> Open Quests
+                  <button onClick={() => selectGame("quests")} className="mt-7 flex cursor-pointer items-center justify-between rounded-xl bg-[#293b32] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#3c5545]">
+                    <span className="flex items-center gap-2"><Play size={15} /> Start quests</span><ArrowLeft className="rotate-180" size={15} />
                   </button>
                 </div>
 
                 {/* Game Card 3 */}
-                <div className="group relative flex flex-col justify-between rounded-[28px] border border-[#F7BED5] bg-[#FFDDEB] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#e9d9d3] bg-[#f8efeb] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/70 text-[#A63D67] shadow-sm"><Sparkles size={22} /></div>
-                    <h2 className="mt-5 text-xl font-bold text-[#302D2A]">Gratitude Scavenger Hunt</h2>
-                    <p className="mt-2 text-sm leading-6 text-[#625B54]">Explore your immediate physical surroundings through mindful prompts that break rumination.</p>
+                    <div className="flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.19em] text-[#9a6b5b]">Trail 03</span><span className="rounded-full bg-white/70 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#9a6b5b]">5 prompts</span></div>
+                    <div className="mt-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f0dcd2] text-[#a4654e] shadow-sm"><Sparkles size={24} /></div>
+                    <h2 className="mt-5 text-2xl font-black tracking-[-.045em] text-[#27362d]">Notice the Good</h2>
+                    <p className="mt-2 text-sm leading-6 text-[#687468]">A gentle scavenger hunt through your surroundings, one detail at a time.</p>
                   </div>
-                  <button onClick={() => selectGame("gratitude")} className="mt-7 flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white/80 py-3 text-sm font-semibold text-[#A63D67] shadow-sm transition hover:bg-white">
-                    <Play size={16} /> Start Hunt
+                  <button onClick={() => selectGame("gratitude")} className="mt-7 flex cursor-pointer items-center justify-between rounded-xl bg-[#293b32] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#3c5545]">
+                    <span className="flex items-center gap-2"><Play size={15} /> Begin hunt</span><ArrowLeft className="rotate-180" size={15} />
                   </button>
                 </div>
               </div>
