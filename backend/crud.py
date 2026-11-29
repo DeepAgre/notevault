@@ -5,7 +5,7 @@ from auth import hash_password, verify_password, create_access_token
 from ai_service import analyze_reflection_with_ai
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import desc
+from sqlalchemy import case, desc, func
 from datetime import datetime, timezone, timedelta
 
 
@@ -378,43 +378,13 @@ def get_note_stats(
     db: Session,
     current_user: User
 ):
-    total_notes = (
-        db.query(Note)
-        .filter(
-            Note.owner_id == current_user.id,
-            Note.is_deleted == False
-        )
-        .count()
-    )
-
-    favorite_notes = (
-        db.query(Note)
-        .filter(
-            Note.owner_id == current_user.id,
-            Note.is_deleted == False,
-            Note.favorite == True
-        )
-        .count()
-    )
-
-    pinned_notes = (
-        db.query(Note)
-        .filter(
-            Note.owner_id == current_user.id,
-            Note.is_deleted == False,
-            Note.pinned == True
-        )
-        .count()
-    )
-
-    trash_notes = (
-        db.query(Note)
-        .filter(
-            Note.owner_id == current_user.id,
-            Note.is_deleted == True
-        )
-        .count()
-    )
+    totals = db.query(
+        func.coalesce(func.sum(case((Note.is_deleted == False, 1), else_=0)), 0),
+        func.coalesce(func.sum(case(((Note.is_deleted == False) & (Note.favorite == True), 1), else_=0)), 0),
+        func.coalesce(func.sum(case(((Note.is_deleted == False) & (Note.pinned == True), 1), else_=0)), 0),
+        func.coalesce(func.sum(case((Note.is_deleted == True, 1), else_=0)), 0),
+    ).filter(Note.owner_id == current_user.id).one()
+    total_notes, favorite_notes, pinned_notes, trash_notes = map(int, totals)
 
     return {
         "total_notes": total_notes,
@@ -424,13 +394,17 @@ def get_note_stats(
     }
 
 def get_dashboard_data(db, current_user):
+    notes = (db.query(Note)
+             .filter(Note.owner_id == current_user.id, Note.is_deleted == False)
+             .order_by(desc(Note.created_at))
+             .all())
     return {
         "user": {
             "id": current_user.id,
             "username": current_user.username,
             "email": current_user.email,
         },
-        "notes": get_notes(db, current_user),
+        "notes": notes,
         "stats": get_note_stats(db, current_user),
     }
 

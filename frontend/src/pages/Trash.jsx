@@ -210,7 +210,7 @@ function Trash() {
           {/* Header */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-4xl font-bold tracking-tight text-[#293B32] md:text-5xl">Trash</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-[#293B32] md:text-5xl">Recently removed</h1>
               <p className="mt-2 text-sm leading-6 text-[#77716B]">Reflections you have tucked away. Restore them anytime or permanently clear them.</p>
             </div>
 

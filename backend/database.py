@@ -2,7 +2,6 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from sqlalchemy.pool import NullPool
 
 load_dotenv()
 
@@ -24,7 +23,12 @@ if DATABASE_URL.startswith("postgresql") and "localhost" not in DATABASE_URL and
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
-    poolclass=NullPool,
+    # Reuse healthy connections across requests instead of paying a fresh
+    # TLS handshake for each page load (especially noticeable with hosted PG).
+    pool_size=3,
+    max_overflow=2,
+    pool_timeout=5,
+    pool_recycle=1800,
     connect_args=connect_args,
 )
 

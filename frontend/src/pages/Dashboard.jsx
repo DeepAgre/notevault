@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+﻿import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CrisisModal from "../components/CrisisModal";
 import { useNavigate } from "react-router-dom";
@@ -13,26 +13,11 @@ import {
   X,
   BookOpen,
   Info,
-  Flame,
-  Award,
-  Lock,
-  Unlock,
   Compass,
   Sparkles,
-  MessageSquareHeart,
-  Star,
-  User,
-  Quote,
 } from "lucide-react";
 import api from "../services/api";
 import toast from "react-hot-toast";
-
-const STREAK_BADGES = [
-  { id: "week", title: "7-Day Habit", daysRequired: 7, description: "Wrote reflections for a full week." },
-  { id: "three_months", title: "3-Month Dedication", daysRequired: 90, description: "Maintained a steady mindful habit for 3 months." },
-  { id: "six_months", title: "6-Month Mastery", daysRequired: 180, description: "Deep self-reflection practice over half a year." },
-  { id: "year", title: "1-Year Milestone", daysRequired: 365, description: "A full year of honoring your emotional well-being." },
-];
 
 function Dashboard() {
   const [notes, setNotes] = useState([]);
@@ -54,28 +39,10 @@ function Dashboard() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const mobileMenuRef = useRef(null);
 
-  // Feedback Form States
-  const [feedbackName, setFeedbackName] = useState("");
-  const [feedbackRating, setFeedbackRating] = useState(5);
-  const [feedbackAccuracy, setFeedbackAccuracy] = useState("Very Accurate");
-  const [feedbackComment, setFeedbackComment] = useState("");
-  const [submittingFeedback, setSubmittingFeedback] = useState(false);
-
-  // Dynamic Feedback Queue States
-  const [feedbackQueue, setFeedbackQueue] = useState([]);
-  const [activeFeedbackIndex, setActiveFeedbackIndex] = useState(0);
-
   const [user, setUser] = useState(null);
   const [stats, setStats] = useState({ total_notes: 0, favorite_notes: 0, pinned_notes: 0, trash_notes: 0 });
-  const [wellness, setWellness] = useState(null);
 
   const navigate = useNavigate();
-
-  const streakDays = useMemo(() => {
-    if (!notes || notes.length === 0) return 0;
-    const daysSet = new Set(notes.map((n) => new Date(n.created_at).toDateString()));
-    return Math.max(1, daysSet.size);
-  }, [notes]);
 
   // --- AI EMOTIONAL SPECTRUM SCALE ---
   const emotionalSpectrum = useMemo(() => {
@@ -125,29 +92,6 @@ function Dashboard() {
     }
   }, [notes]);
 
-  const [activeTipIndex, setActiveTipIndex] = useState(0);
-  
-  const currentMessages = [
-    { title: "Steady Pacing", text: "You are showing up for yourself through honest daily reflection. That takes courage." },
-    { title: "Gentle Awareness", text: "Take a slow, deep breath and let today unfold at its own pace." },
-    { title: "Self-Kindness Check", text: "Treat yourself with the same patience you would offer a dear friend." }
-  ];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTipIndex((prev) => (prev + 1) % currentMessages.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (feedbackQueue.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveFeedbackIndex((prev) => (prev + 1) % feedbackQueue.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [feedbackQueue.length]);
-
   const handleLogout = () => {
     localStorage.removeItem("token");
     toast.success("Logged out");
@@ -167,18 +111,12 @@ function Dashboard() {
   useEffect(() => {
     const loadDashboard = async () => {
       try {
-        const [dashboardRes, wellnessRes, feedbacksRes] = await Promise.all([
-          api.get("/dashboard"),
-          api.get("/wellness/insights").catch(() => null),
-          api.get("/feedbacks").catch(() => ({ data: [] }))
-        ]);
+        const dashboardRes = await api.get("/dashboard");
 
         setNotes(dashboardRes.data.notes);
         setUser(dashboardRes.data.user);
         setStats(dashboardRes.data.stats);
 
-        if (wellnessRes) setWellness(wellnessRes.data);
-        if (feedbacksRes && feedbacksRes.data) setFeedbackQueue(feedbacksRes.data);
       } catch (error) {
         console.log(error);
         toast.error("Failed to load sanctuary");
@@ -227,9 +165,8 @@ function Dashboard() {
     setSavingNote(true);
     try {
       const res = await api.post("/notes", { title: title.trim(), content: finalContent });
-      const response = await api.get("/dashboard");
-      setNotes(response.data.notes);
-      setStats(response.data.stats);
+      setNotes((previous) => [res.data, ...previous]);
+      setStats((previous) => ({ ...previous, total_notes: previous.total_notes + 1 }));
 
       // Trigger Crisis Support Modal if Critical Distress is detected
       if (res.data && res.data.sentiment_band === "Critical Distress") {
@@ -244,38 +181,6 @@ function Dashboard() {
       toast.error("Failed to save reflection");
     } finally {
       setSavingNote(false);
-    }
-  };
-
-  const handleFeedbackSubmit = async (e) => {
-    e.preventDefault();
-    if (!feedbackName.trim()) {
-      toast.error("Please enter your name for examiner credibility");
-      return;
-    }
-
-    setSubmittingFeedback(true);
-    try {
-      const payload = {
-        name: feedbackName.trim(),
-        accuracy: feedbackAccuracy,
-        rating: feedbackRating,
-        comment: feedbackComment.trim() || "Validated AI spectrum score and model accuracy.",
-      };
-
-      const res = await api.post("/feedbacks", payload);
-      setFeedbackQueue((prev) => [res.data, ...prev]);
-      
-      toast.success("Feedback recorded and added to live validation queue!");
-      setFeedbackName("");
-      setFeedbackComment("");
-      setFeedbackRating(5);
-      setActiveFeedbackIndex(0);
-    } catch (error) {
-      toast.error("Failed to save validation feedback");
-      console.log(error);
-    } finally {
-      setSubmittingFeedback(false);
     }
   };
 
@@ -370,20 +275,16 @@ function Dashboard() {
           {/* Header */}
           <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-sm font-medium text-[#8C857D]">Your daily emotional reflection & decompression sanctuary</p>
+                <p className="text-sm font-medium text-[#8C857D]">A clear place to collect your thoughts and return to them.</p>
               <div className="flex flex-wrap items-center gap-3 mt-1">
-                <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#24342C]">Sanctuary Hub</h1>
-                <div className="flex items-center gap-1.5 rounded-full bg-[#FFF3E0] px-3.5 py-1.5 border border-[#FFE0B2] text-[#E65100] shadow-sm">
-                  <Flame size={16} fill="currentColor" />
-                  <span className="text-xs font-bold">{streakDays} Day Streak</span>
-                </div>
+                <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#24342C]">Today, in your words.</h1>
               </div>
               {user && <p className="mt-2 text-sm text-[#99928A]">Welcome back, {user.username}</p>}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button onClick={() => navigate("/reflections")} className="flex cursor-pointer items-center gap-2 rounded-2xl border border-[#E3DED6] bg-white px-5 py-3 text-sm font-semibold text-[#625E59] shadow-sm transition hover:bg-[#F7F5F0]">
-                <FileText size={18} /> View All Reflections
+              <button onClick={() => navigate("/reflections")} className="cursor-pointer border-b border-[#8f9a8b] px-0 py-2 text-sm font-semibold text-[#425644] hover:border-[#24342c] hover:text-[#24342c]">
+                Browse journal
               </button>
               <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} onClick={() => setShowModal(true)} className="flex cursor-pointer items-center gap-2 rounded-2xl bg-[#31463A] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#31463A]/20 transition hover:bg-[#405B49]">
                 <Plus size={18} /> New reflection
@@ -398,7 +299,7 @@ function Dashboard() {
               <div>
                 <div className="flex items-center justify-between border-b border-[#F0ECE1] pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#116466]">Sprout, Your Companion</span>
+                    <span className="text-xs font-semibold text-[#116466]">A note for today</span>
                     <button onClick={() => setShowInfoModal("sprout")} className="cursor-pointer rounded-full p-1 text-[#116466] hover:bg-[#F7F5F0] transition"><Info size={15} /></button>
                   </div>
                   <span className="rounded-full bg-[#E8F8F5] px-3 py-1 text-xs font-semibold text-[#116466]">{notes.length} Total Entries</span>
@@ -425,9 +326,9 @@ function Dashboard() {
                   </div>
 
                   <div className="flex-1 w-full rounded-2xl bg-[#FAFAF8] p-5 border border-[#EFEAE2]">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#2E8B57] mb-1">{currentMessages[activeTipIndex].title}</p>
-                    <h2 className="text-sm font-bold text-[#2D3142]">{currentMessages[activeTipIndex].text}</h2>
-                    <p className="mt-2 text-xs leading-relaxed text-[#77716B]">Gentle reminder: You are the sky; your heavy thoughts and deadlines are just passing weather clouds.</p>
+                    <p className="text-xs font-semibold text-[#2E8B57] mb-1">A place to pause</p>
+                    <h2 className="text-base font-medium text-[#2D3142]">Nothing needs to be solved in this moment.</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-[#77716B]">Write one thing down, or leave the page open for later.</p>
                   </div>
                 </div>
               </div>
@@ -461,208 +362,12 @@ function Dashboard() {
               </div>
 
               <div className="mt-6 border-t border-[#F0ECE1] pt-3">
-                <p className="text-[11px] text-[#77716B] italic text-center">Private, on-device style analysis with NoteVault’s local model</p>
+                <p className="text-[11px] text-[#77716B] italic text-center">Private, on-device style analysis with NoteVaultâ€™s local model</p>
               </div>
             </div>
           </div>
 
-          {/* System Validation & Feedback Section with Animated Queue */}
-          <section className="mt-8 rounded-[28px] border border-[#EAE6DE] bg-white p-6 md:p-8 shadow-sm">
-            <div className="flex items-center gap-3 border-b border-[#F0ECE1] pb-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E8EEE0] text-[#31463A]">
-                <MessageSquareHeart size={22} />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-[#293B32]">System Validation & Examiner Feedback</h2>
-                <p className="text-xs text-[#77716B]">Submit research validation. Live reviews rotate automatically below.</p>
-              </div>
-            </div>
 
-            <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              {/* Feedback Form */}
-              <form onSubmit={handleFeedbackSubmit} className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#31463A]">Submit New Validation Entry</p>
-                
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#625E59]">Your Name / Examiner Name</label>
-                  <div className="relative flex items-center">
-                    <User size={16} className="absolute left-3.5 text-[#A39E93]" />
-                    <input
-                      type="text"
-                      value={feedbackName}
-                      onChange={(e) => setFeedbackName(e.target.value)}
-                      placeholder="e.g., Prof. Sharma / External Examiner"
-                      className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] pl-10 pr-4 py-3 text-sm text-[#293B32] outline-none transition focus:border-[#31463A]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-xs font-medium text-[#625E59]">Spectrum Accuracy</label>
-                    <select
-                      value={feedbackAccuracy}
-                      onChange={(e) => setFeedbackAccuracy(e.target.value)}
-                      className="w-full rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] px-4 py-3 text-sm text-[#293B32] outline-none transition focus:border-[#31463A]"
-                    >
-                      <option value="Very Accurate">Very Accurate</option>
-                      <option value="Moderately Accurate">Moderately Accurate</option>
-                      <option value="Needs Adjustment">Needs Adjustment</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="mb-1 block text-xs font-medium text-[#625E59]">Advice Helpfulness ({feedbackRating}/5)</label>
-                    <div className="flex items-center gap-1.5 pt-2">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          type="button"
-                          key={star}
-                          onClick={() => setFeedbackRating(star)}
-                          className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition ${
-                            feedbackRating >= star
-                              ? "border-[#FFE0B2] bg-[#FFF8F0] text-[#E65100]"
-                              : "border-[#EFECE6] bg-[#FAFAF8] text-[#A39E93]"
-                          }`}
-                        >
-                          <Star size={16} fill={feedbackRating >= star ? "currentColor" : "none"} />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#625E59]">Qualitative Review / Comments</label>
-                  <textarea
-                    value={feedbackComment}
-                    onChange={(e) => setFeedbackComment(e.target.value)}
-                    placeholder="Enter examiner remarks or feedback on system credibility..."
-                    rows={2}
-                    className="w-full resize-none rounded-2xl border border-[#E5E0D8] bg-[#FAFAF8] p-3 text-sm text-[#293B32] outline-none transition focus:border-[#31463A]"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submittingFeedback}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#31463A] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#405B49] disabled:opacity-65"
-                >
-                  {submittingFeedback ? (
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  ) : (
-                    <>
-                      <Check size={16} /> Save to Database & View
-                    </>
-                  )}
-                </button>
-              </form>
-
-              {/* Animated Carousel Display Box */}
-              <div className="flex flex-col rounded-2xl border border-[#EFEAE2] bg-[#FAFAF8] p-5">
-                <div className="flex items-center justify-between border-b border-[#EFEAE2] pb-3 mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#31463A]">Live Validation Feed</span>
-                  <span className="rounded-full bg-[#E8F8F5] px-2.5 py-0.5 text-[10px] font-bold text-[#116466]">
-                    {feedbackQueue.length} Active Records
-                  </span>
-                </div>
-
-                <div className="relative h-[180px] w-full overflow-hidden rounded-xl bg-transparent">
-                  <AnimatePresence initial={false}>
-                    {feedbackQueue.length > 0 ? (
-                      <motion.div
-                        key={feedbackQueue[activeFeedbackIndex]?.id || activeFeedbackIndex}
-                        initial={{ opacity: 0, x: 100 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -100 }}
-                        transition={{ duration: 0.5, ease: "easeInOut" }}
-                        className="absolute inset-0 flex flex-col justify-center rounded-xl border border-[#E6E1D6] bg-white p-5 shadow-xs"
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E8EEE0] text-xs font-bold text-[#31463A]">
-                              <User size={13} />
-                            </span>
-                            <h3 className="text-sm font-bold text-[#293B32]">{feedbackQueue[activeFeedbackIndex]?.name}</h3>
-                          </div>
-                          <div className="flex items-center gap-1 text-[#E65100]">
-                            <Star size={14} fill="currentColor" />
-                            <span className="text-xs font-bold">{feedbackQueue[activeFeedbackIndex]?.rating}/5</span>
-                          </div>
-                        </div>
-                        <p className="mt-3 text-sm italic text-[#625E59] flex items-start gap-2 line-clamp-3 leading-relaxed">
-                          <Quote size={14} className="shrink-0 text-[#AAA39A] mt-0.5" />
-                          "{feedbackQueue[activeFeedbackIndex]?.comment}"
-                        </p>
-                        <div className="mt-4 flex items-center justify-between text-[11px] text-[#8C857D] border-t border-[#F5F2EC] pt-3">
-                          <span>Accuracy: <strong>{feedbackQueue[activeFeedbackIndex]?.accuracy}</strong></span>
-                          <span className="rounded-md bg-[#F4F1EA] px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-[#77716B]">Verified Entry</span>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-sm text-[#A39E93] border border-dashed border-[#D5D0C5] rounded-xl bg-[#FCFBF8]">
-                        No validations in database yet. Be the first!
-                      </div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {feedbackQueue.length > 1 && (
-                  <div className="mt-4 flex justify-center gap-1.5">
-                    {feedbackQueue.map((_, i) => (
-                      <div 
-                        key={i} 
-                        className={`h-1.5 rounded-full transition-all duration-300 ${i === activeFeedbackIndex ? "w-4 bg-[#31463A]" : "w-1.5 bg-[#D5D0C5]"}`} 
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-
-          {/* Writing Streak & Milestones Section */}
-          <section className="mt-8 rounded-[28px] border border-[#EAE6DE] bg-white p-6 md:p-8 shadow-sm mb-12">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF3E0] text-[#E65100]">
-                  <Award size={22} />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-[#293B32]">Writing Streak & Milestone Badges</h2>
-                  <p className="text-xs text-[#77716B]">Consistent daily reflections unlock special milestone badges.</p>
-                </div>
-              </div>
-              <div className="flex sm:block items-center justify-between">
-                <span className="text-2xl font-bold text-[#E65100]">{streakDays}</span>
-                <p className="text-[11px] font-semibold text-[#77716B] uppercase sm:text-right">Days Active</p>
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {STREAK_BADGES.map((badge) => {
-                const isUnlocked = streakDays >= badge.daysRequired;
-                const daysLeft = Math.max(0, badge.daysRequired - streakDays);
-                return (
-                  <div key={badge.id} className={`flex items-start gap-3.5 rounded-2xl border p-4 transition ${isUnlocked ? "border-[#FFE0B2] bg-[#FFF8F0]" : "border-[#EFECE6] bg-[#FAFAF8] opacity-70"}`}>
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isUnlocked ? "bg-[#FFE0B2] text-[#E65100]" : "bg-[#EFECE6] text-[#A39E93]"}`}>
-                      {isUnlocked ? <Unlock size={18} /> : <Lock size={18} />}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-[#293B32]">{badge.title}</h3>
-                        {isUnlocked && <span className="rounded-full bg-[#E65100] px-1.5 py-0.5 text-[9px] font-bold text-white">Unlocked</span>}
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#77716B]">{badge.description}</p>
-                      <p className="mt-2 text-[10px] font-semibold text-[#A39E93]">
-                        {isUnlocked ? "Completed!" : `Requires ${badge.daysRequired} days (${daysLeft} days left)`}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
         </main>
       </div>
 
@@ -681,7 +386,7 @@ function Dashboard() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#625E59]">
                 {showInfoModal === "sprout" && "Sprout is your gentle emotional companion here to offer a listening presence, soothing words, and a calm space whenever you log your thoughts."}
-                {showInfoModal === "spectrum" && "The spectrum is an approximate reflection aid from NoteVault’s locally trained emotion model. It is not a diagnosis, and you can disagree with its reading."}
+                {showInfoModal === "spectrum" && "The spectrum is an approximate reflection aid from NoteVaultâ€™s locally trained emotion model. It is not a diagnosis, and you can disagree with its reading."}
               </p>
               <div className="mt-7 flex justify-end">
                 <button onClick={() => setShowInfoModal(null)} className="cursor-pointer rounded-xl bg-[#24342C] px-5 py-2.5 text-sm font-medium text-white">Got it</button>

@@ -17,12 +17,6 @@ import {
   Menu,
 } from "lucide-react";
 import api from "../services/api";
-import {
-  Document,
-  Packer,
-  Paragraph,
-  HeadingLevel,
-} from "docx";
 import toast from "react-hot-toast";
 
 function Settings() {
@@ -114,6 +108,7 @@ function Settings() {
       }
 
       if (format === "docx") {
+        const { Document, Packer, Paragraph, HeadingLevel } = await import("docx");
         const children = [
           new Paragraph({
             text: "NoteVault",
@@ -309,7 +304,7 @@ function Settings() {
                 <div className="h-2 w-2 rounded-full bg-[#31463A]" />
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#31463A]">Account</p>
               </div>
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#293B32] md:text-5xl">Settings</h1>
+              <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#293B32] md:text-5xl">Your account</h1>
               <p className="mt-3 max-w-xl text-[#77716B]">Manage your NoteVault account and preferences.</p>
             </motion.div>
 

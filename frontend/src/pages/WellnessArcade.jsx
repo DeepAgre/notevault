@@ -27,7 +27,6 @@ import toast from "react-hot-toast";
 function WellnessArcade() {
   const [loading, setLoading] = useState(true);
   const [activeGame, setActiveGame] = useState(null); // null, 'breathing', 'quests', 'gratitude'
-  const [gameLoading, setGameLoading] = useState(false);
 
   // Navigation & Menu States
   const [showMobileMenu, setShowMobileMenu] = useState(false);
@@ -35,7 +34,6 @@ function WellnessArcade() {
   const [stats, setStats] = useState({ total_notes: 0, trash_notes: 0 });
 
   // Confetti Particles State (Self-contained, no external package needed)
-  const [confettiParticles, setConfettiParticles] = useState([]);
 
   // Game 1: Breathing States
   const [breathState, setBreathState] = useState("Ready"); // Ready, Inhale, Hold, Exhale
@@ -109,14 +107,7 @@ function WellnessArcade() {
   }, []);
 
   const selectGame = (gameId) => {
-    if (gameLoading) return;
-    setGameLoading(true);
-    setActiveGame(null);
-
-    setTimeout(() => {
-      setActiveGame(gameId);
-      setGameLoading(false);
-    }, 600);
+    setActiveGame(gameId);
   };
 
   // Breathing Loop Controller
@@ -157,19 +148,8 @@ function WellnessArcade() {
     setBreathTimer(4);
   };
 
-  // Custom Confetti Particle Burst & Celebration Trigger
+  // Mark completed activities with a simple summary.
   const triggerCelebration = (type = "quests") => {
-    const particles = Array.from({ length: 50 }).map((_, i) => ({
-      id: i,
-      x: (Math.random() - 0.5) * 600,
-      y: (Math.random() - 0.5) * 500 - 100,
-      color: ["#31463A", "#38bdf8", "#34d399", "#fbbf24", "#f472b6"][Math.floor(Math.random() * 5)],
-      size: Math.random() * 10 + 6,
-      rotate: Math.random() * 360,
-    }));
-    setConfettiParticles(particles);
-    setTimeout(() => setConfettiParticles([]), 3000);
-
     if (type === "quests") {
       setCelebrationData({
         title: "All Quests Completed! 🎉",
@@ -217,27 +197,6 @@ function WellnessArcade() {
 
   return (
     <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-24 relative overflow-hidden">
-      {/* Confetti Explosion Burst */}
-      {confettiParticles.map((p) => (
-        <motion.div
-          key={p.id}
-          initial={{ opacity: 1, scale: 0, x: window.innerWidth / 2, y: window.innerHeight / 2 }}
-          animate={{ opacity: 0, scale: 1, x: window.innerWidth / 2 + p.x, y: window.innerHeight / 2 + p.y, rotate: p.rotate + 360 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: p.size,
-            height: p.size,
-            backgroundColor: p.color,
-            borderRadius: "50%",
-            zIndex: 99999,
-            pointerEvents: "none",
-          }}
-        />
-      ))}
-
       <div className="relative flex min-h-screen">
         {/* Desktop Sidebar */}
         <aside className="hidden w-[250px] shrink-0 border-r border-[#EAE6DE] bg-white/70 px-5 py-7 backdrop-blur-xl md:flex md:flex-col">
@@ -319,7 +278,7 @@ function WellnessArcade() {
             <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#c8f169]"><Sparkles size={14} /> Interactive decompression · chapter 01</p>
-                <h1 className="mt-4 text-4xl font-black tracking-[-.07em] md:text-6xl">Wellness <span className="font-serif font-medium italic text-[#c8f169]">Arcade</span></h1>
+                <h1 className="mt-4 text-4xl font-black tracking-[-.07em] md:text-6xl">Take a moment.</h1>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-white/65">Pick a small quest. Follow your own pace. Leave with one lighter thought.</p>
               </div>
               <div className="relative flex items-center gap-3 self-start rounded-2xl border border-white/10 bg-white/5 px-4 py-3 md:self-auto">
@@ -332,14 +291,7 @@ function WellnessArcade() {
 
           {/* Main Area: Game Selector vs Active Game */}
           <div className="mt-8">
-            {gameLoading ? (
-              <div className="flex min-h-[350px] items-center justify-center rounded-[32px] border border-[#E7E2D9] bg-white/60">
-                <div className="flex items-center gap-3 text-sm text-[#77716B]">
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#31463A]" />
-                  <span>Loading activity module...</span>
-                </div>
-              </div>
-            ) : activeGame === null ? (
+            {activeGame === null ? (
               <div className="mt-5 grid gap-5 md:grid-cols-3">
                 {/* Game Card 1 */}
                 <div className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#dce6d0] bg-[#f5f7ed] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">

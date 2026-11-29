@@ -368,7 +368,7 @@ function Reflections() {
           <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-sm font-medium text-[#8C857D]">Archive & Search</p>
-              <h1 className="mt-1 text-4xl font-bold tracking-tight text-[#24342C] md:text-5xl">Reflections Vault</h1>
+              <h1 className="mt-1 text-4xl font-bold tracking-tight text-[#24342C] md:text-5xl">Your journal</h1>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -564,6 +564,24 @@ function Reflections() {
                 <button onClick={async () => { await deleteNote(noteToDelete.id); setNoteToDelete(null); }} className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#C85C68] px-5 py-3 text-sm font-semibold text-white"><Trash2 size={16} /> Move to trash</button>
               </div>
             </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {noteToShare && (
+          <div className="nv-dialog-backdrop" onClick={() => !sharing && setNoteToShare(null)}>
+            <motion.form className="nv-share-dialog" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} onClick={(event) => event.stopPropagation()} onSubmit={(event) => { event.preventDefault(); shareNote(); }}>
+              <p className="nv-dialog-kicker">Share reflection</p>
+              <h2>{noteToShare.title}</h2>
+              <p>Send a copy to someone with a NoteVault account.</p>
+              <label htmlFor="share-recipient">Username or email</label>
+              <input id="share-recipient" autoFocus value={shareRecipient} onChange={(event) => setShareRecipient(event.target.value)} placeholder="name@example.com" />
+              <div className="nv-dialog-actions">
+                <button type="button" onClick={() => setNoteToShare(null)} disabled={sharing}>Cancel</button>
+                <button type="submit" disabled={sharing}>{sharing ? "Sending…" : "Send copy"}</button>
+              </div>
+            </motion.form>
           </div>
         )}
       </AnimatePresence>
