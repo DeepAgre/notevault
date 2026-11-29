@@ -58,6 +58,14 @@ function WellnessArcade() {
 
   // Game 3: Gratitude Scavenger Hunt States
   const [gratitudeIndex, setGratitudeIndex] = useState(0);
+  const [groundingStep, setGroundingStep] = useState(0);
+  const groundingSteps = [
+    "Name five things you can see around you.",
+    "Notice four things you can feel against your skin.",
+    "Listen for three distinct sounds.",
+    "Find two scents in the room or on your clothes.",
+    "Notice one taste, or take one slow sip of water.",
+  ];
   const gratitudePrompts = [
     "Find something within arm's reach that has a comforting texture. Touch it mindfully for 10 seconds.",
     "Look out a window or at the sky. Notice one detail you usually overlook.",
@@ -374,6 +382,10 @@ function WellnessArcade() {
                     <span className="flex items-center gap-2"><Play size={15} /> Begin hunt</span><ArrowLeft className="rotate-180" size={15} />
                   </button>
                 </div>
+                <div className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#dfe3d5] bg-[#f5f6ef] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div><div className="flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.19em] text-[#647655]">Trail 04</span><span className="rounded-full bg-white/70 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#647655]">5 senses</span></div><div className="mt-7 text-3xl text-[#536c43]">05</div><h2 className="mt-5 text-2xl font-black tracking-[-.045em] text-[#27362d]">Come back to now</h2><p className="mt-2 text-sm leading-6 text-[#687468]">A guided 5–4–3–2–1 grounding exercise for moments when your thoughts feel loud.</p></div>
+                  <button onClick={() => { setGroundingStep(0); selectGame("grounding"); }} className="mt-7 flex cursor-pointer items-center justify-between rounded-xl bg-[#293b32] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#3c5545]"><span className="flex items-center gap-2"><Play size={15} /> Start grounding</span><ArrowLeft className="rotate-180" size={15} /></button>
+                </div>
               </div>
             ) : (
               /* Active Game Renderer */
@@ -481,6 +493,15 @@ function WellnessArcade() {
                         <PartyPopper size={18} /> Complete Hunt & Celebrate 🎉
                       </button>
                     </div>
+                  </div>
+                )}
+                {activeGame === "grounding" && (
+                  <div className="mt-10 flex flex-col items-center text-center">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[#647655]">Step {groundingStep + 1} of 5</p>
+                    <div className="my-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-[#e8e9e0]"><div className="h-full rounded-full bg-[#71845b] transition-all duration-500" style={{ width: `${(groundingStep / 5) * 100}%` }} /></div>
+                    <h2 className="max-w-xl text-3xl font-bold tracking-tight text-[#293B32]">{groundingSteps[groundingStep]}</h2>
+                    <p className="mt-3 text-sm text-[#77716B]">Take your time. There is no score and nothing to get right.</p>
+                    <button onClick={() => groundingStep === groundingSteps.length - 1 ? triggerCelebration("gratitude") : setGroundingStep((step) => step + 1)} className="mt-8 rounded-xl bg-[#293b32] px-6 py-3 text-sm font-semibold text-white hover:bg-[#3c5545]">{groundingStep === groundingSteps.length - 1 ? "Finish exercise" : "Next step"}</button>
                   </div>
                 )}
               </motion.div>
