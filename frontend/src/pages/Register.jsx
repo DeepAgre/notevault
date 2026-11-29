@@ -1,13 +1,5 @@
-import { motion } from "framer-motion";
 import { useState } from "react";
-import {
-  User,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import toast from "react-hot-toast";
@@ -19,248 +11,76 @@ function Register() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
   const navigate = useNavigate();
 
   const validateForm = () => {
     const cleanUsername = username.trim();
     const cleanEmail = email.trim();
-
-    // 1. Check empty fields
-    if (!cleanUsername || !cleanEmail || !password) {
-      return "Please fill in all required fields.";
+    if (!cleanUsername || !cleanEmail || !password) return "Please fill in all required fields.";
+    if (cleanUsername.length < 3 || cleanUsername.length > 25) return "Username must be between 3 and 25 characters.";
+    if (!/^[a-zA-Z0-9_]+$/.test(cleanUsername)) return "Username can only contain letters, numbers, and underscores.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return "Please enter a valid email address.";
+    if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+      return "Use at least 6 characters with an uppercase letter, lowercase letter, and number.";
     }
-
-    // 2. Username validation
-    if (cleanUsername.length < 3) {
-      return "Username must be at least 3 characters long.";
-    }
-    if (cleanUsername.length > 25) {
-      return "Username cannot exceed 25 characters.";
-    }
-    const usernameRegex = /^[a-zA-Z0-9_]+$/;
-    if (!usernameRegex.test(cleanUsername)) {
-      return "Username can only contain letters, numbers, and underscores.";
-    }
-
-    // 3. Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(cleanEmail)) {
-      return "Please enter a valid email address format (e.g. you@example.com).";
-    }
-
-    // 4. Password security validation
-    if (password.length < 6) {
-      return "Password must be at least 6 characters long.";
-    }
-    const hasUppercase = /[A-Z]/.test(password);
-    const hasLowercase = /[a-z]/.test(password);
-    const hasNumber = /[0-9]/.test(password);
-
-    if (!hasUppercase || !hasLowercase || !hasNumber) {
-      return "Password must include at least one uppercase letter, one lowercase letter, and one number.";
-    }
-
     return null;
   };
 
-  const handleRegister = async (e) => {
-    e.preventDefault();
-
+  const handleRegister = async (event) => {
+    event.preventDefault();
     const validationError = validateForm();
     if (validationError) {
       setErrorMessage(validationError);
       toast.error(validationError);
       return;
     }
-
     setLoading(true);
     setErrorMessage("");
-
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanUsername = username.trim();
-
     try {
-      await api.post("/register", {
-        username: cleanUsername,
-        email: cleanEmail,
-        password: password,
-      });
-
+      await api.post("/register", { username: username.trim(), email: email.trim().toLowerCase(), password });
       toast.success("Account created successfully!");
       navigate("/");
-
     } catch (error) {
-      console.error("REGISTER ERROR:", error);
-
-      let errorMsg = "Unable to create your account. Please try again.";
-      if (error.response?.status === 400) {
-        errorMsg = error.response.data?.detail || "Email or username already exists.";
-      }
-      setErrorMessage(errorMsg);
-      toast.error(errorMsg);
+      const message = error.response?.status === 400
+        ? error.response.data?.detail || "Email or username already exists."
+        : "Unable to create your account. Please try again.";
+      setErrorMessage(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="nv-register relative min-h-screen overflow-hidden bg-[#fffaf7] text-slate-900">
-      {/* Main */}
-      <div className="nv-register-layout relative mx-auto flex min-h-screen items-center justify-center px-5 py-10 md:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="nv-register-card w-full max-w-[430px]"
-        >
-          {/* Logo */}
-          <div className="mb-8 text-center">
-            <h1 className="text-5xl font-black tracking-tight text-slate-900">
-              NoteVault
-            </h1>
-            <p className="mt-3 text-sm text-slate-500">
-              A private place for your thoughts.
-            </p>
-          </div>
-
-          {/* Card */}
-          <div className="rounded-[32px] border border-white/80 bg-white/75 p-7 shadow-[0_25px_80px_rgba(15,23,42,0.10)] backdrop-blur-2xl sm:p-9">
-            <form onSubmit={handleRegister} className="space-y-5">
-              {/* Error */}
-              {errorMessage && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600"
-                >
-                  {errorMessage}
-                </motion.div>
-              )}
-
-              {/* Username */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
-                  Username
-                </label>
-                <div className="relative">
-                  <User
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Choose a username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    autoComplete="username"
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 py-3.5 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
-                  />
-                </div>
-                <p className="mt-1.5 text-[11px] text-slate-400">3-25 characters (letters, numbers, underscores only)</p>
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
-                  Email
-                </label>
-                <div className="relative">
-                  <Mail
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                  />
-                  <input
-                    type="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    autoComplete="email"
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 py-3.5 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
-                  />
-                </div>
-              </div>
-
-              {/* Password */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                  />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Create a password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete="new-password"
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 py-3.5 pl-11 pr-12 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
-                  />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setShowPassword((previous) => !previous)
-                    }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                    aria-label={
-                      showPassword
-                        ? "Hide password"
-                        : "Show password"
-                    }
-                  >
-                    {showPassword ? (
-                      <EyeOff size={18} />
-                    ) : (
-                      <Eye size={18} />
-                    )}
-                  </button>
-                </div>
-                <p className="mt-1.5 text-[11px] text-slate-400">At least 6 chars with uppercase, lowercase, & number</p>
-              </div>
-
-              {/* Create account */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 py-4 font-semibold text-white shadow-lg shadow-slate-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {loading ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                    Creating account...
-                  </>
-                ) : (
-                  <>
-                    Create Account
-                    <ArrowRight
-                      size={18}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </>
-                )}
-              </button>
-            </form>
-
-            {/* Sign in */}
-            <div className="mt-7 border-t border-slate-200 pt-6 text-center">
-              <p className="text-sm text-slate-500">
-                Already have an account?
-              </p>
-              <button
-                type="button"
-                onClick={() => navigate("/")}
-                className="mt-2 text-sm font-semibold text-cyan-600 transition hover:text-cyan-500"
-              >
-                Sign In
-              </button>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+    <main className="nv-register-page">
+      <header className="nv-register-header">
+        <button className="nv-register-brand" onClick={() => navigate("/")}><span>N</span><b>NOTEVAULT</b></button>
+        <button className="nv-register-back" onClick={() => navigate("/")}>Already have an account? <span>Sign in</span></button>
+      </header>
+      <section className="nv-register-content">
+        <div className="nv-register-intro">
+          <p>START WITH A BLANK PAGE</p>
+          <h1>A place for what’s on your mind.</h1>
+          <span>Your journal is private to your account. Make an entry whenever you need the space.</span>
+        </div>
+        <section className="nv-register-card">
+          <div className="nv-register-card-heading"><p>NOTEVAULT / NEW ACCOUNT</p><h2>Create your space.</h2><span>Set up your account to begin.</span></div>
+          <form onSubmit={handleRegister} className="nv-register-form" noValidate>
+            {errorMessage && <div className="nv-register-error" role="alert">{errorMessage}</div>}
+            <label htmlFor="register-username">Username</label>
+            <div className="nv-register-input"><User size={17} /><input id="register-username" value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" placeholder="Choose a username" /></div>
+            <p className="nv-register-hint">3–25 characters. Letters, numbers, and underscores.</p>
+            <label htmlFor="register-email">Email</label>
+            <div className="nv-register-input"><Mail size={17} /><input id="register-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" /></div>
+            <label htmlFor="register-password">Password</label>
+            <div className="nv-register-input"><Lock size={17} /><input id="register-password" type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" placeholder="Create a password" /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
+            <p className="nv-register-hint">At least 6 characters, including uppercase, lowercase, and a number.</p>
+            <button className="nv-register-submit" type="submit" disabled={loading}><span>{loading ? "Creating account…" : "Create account"}</span><ArrowRight size={18} /></button>
+          </form>
+        </section>
+      </section>
+      <footer className="nv-register-footer"><span>NOTEVAULT</span><span>Your words stay yours.</span></footer>
+    </main>
   );
 }
 

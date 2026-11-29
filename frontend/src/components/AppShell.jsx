@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { BookOpen, Compass, FileText, Info, LogOut, Menu, Settings, Sparkles, Trash2, X } from "lucide-react";
+import GlobalAudioPlayer from "./GlobalAudioPlayer";
 
 const links = [
   { to: "/dashboard", label: "Today", icon: Compass },
@@ -29,6 +30,7 @@ export default function AppShell() {
         <p className="nv-side-intro">A private place to put things down.</p>
         <div className="nv-side-label">YOUR NOTEBOOK</div>
         <nav className="nv-main-nav" aria-label="Main navigation">{links.map(navItem)}</nav>
+        <div className="nv-sidebar-player"><GlobalAudioPlayer /></div>
         <div className="nv-sidebar-bottom">
           <div className="nv-side-quote"><span>“</span><p>You can come back to this later.</p></div>
           <div className="nv-secondary-nav">

@@ -234,7 +234,7 @@ function Trash() {
           <div className="mt-10">
             {trashNotes.length === 0 ? (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[360px] flex-col items-center justify-center rounded-[32px] border border-dashed border-[#DDD7CD] bg-white px-6 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF0F2] text-2xl text-[#B85D69]"></div>
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF0F2] text-[#B85D69]"><Trash2 size={25} strokeWidth={1.7} aria-hidden="true" /></div>
                 <h2 className="mt-6 text-xl font-semibold text-[#293B32]">Trash is empty</h2>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#77716B]">Deleted reflections will appear here. You can restore them whenever you are ready.</p>
               </motion.div>

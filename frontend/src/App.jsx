@@ -1,8 +1,7 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
-import GlobalAudioPlayer from "./components/GlobalAudioPlayer";
 import AppShell from "./components/AppShell";
 
 const Settings = lazy(() => import("./pages/Settings"));
@@ -15,25 +14,9 @@ const Reflections = lazy(() => import("./pages/Reflections"));
 const WellnessArcade = lazy(() => import("./pages/WellnessArcade"));
 const About = lazy(() => import("./pages/About"));
 
-// Helper component to conditionally display the global player only on authenticated pages
-function ConditionalAudioPlayer() {
-  const location = useLocation();
-  const publicPaths = ["/", "/register"];
-
-  // If the user is on the login or register page, do not render the audio player
-  if (publicPaths.includes(location.pathname)) {
-    return null;
-  }
-
-  return <GlobalAudioPlayer />;
-}
-
 function App() {
   return (
     <>
-      {/* Conditionally rendered Persistent Global Music Player */}
-      <ConditionalAudioPlayer />
-
       <Suspense fallback={<div className="nv-route-loading" aria-label="Loading page" />}>
       <Routes>
 
