@@ -12,5 +12,4 @@ scikit-learn
 joblib
 pandas
 torch
-transformers
 numpy

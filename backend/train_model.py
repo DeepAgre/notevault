@@ -1,85 +1,80 @@
-"""Fine-tune DistilBERT for a transparent, three-band reflection classifier.
+"""Train NoteVault's free, local emotion classifier from GoEmotions.
 
-Run from the repository root: python backend/train_model.py
-The GoEmotions labels are weak proxies for journaling states, not clinical labels.
-Review the validation report and dataset suitability before presenting results.
+Run from the repo root: python backend/train_model.py
+Downloads only the public TSV dataset (about 5 MB) and writes a small sklearn
+pipeline to backend/sentiment_model.pkl. No GPU, API key, or paid service.
 """
 
+import csv
 import os
+import urllib.request
+from pathlib import Path
 
-import numpy as np
-from datasets import load_dataset
+import joblib
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
-from transformers import (
-    AutoModelForSequenceClassification,
-    AutoTokenizer,
-    Trainer,
-    TrainingArguments,
-)
+from sklearn.pipeline import FeatureUnion, Pipeline
 
-MODEL_NAME = os.getenv("BASE_MODEL", "distilbert/distilbert-base-uncased")
-OUTPUT_DIR = os.getenv("WELLNESS_MODEL_PATH", "backend/models/wellness-distilbert")
-LABEL_NAMES = ["Carrying Heavy Weight", "Grounded & Light", "Reflecting & Processing"]
+DATA_URL = "https://raw.githubusercontent.com/google-research/google-research/master/goemotions/data/{}.tsv"
+DATA_DIR = Path("backend/data/goemotions")
+OUTPUT_PATH = Path(os.getenv("WELLNESS_MODEL_PATH", "backend/sentiment_model.pkl"))
+EMOTION_NAMES = [
+    "admiration", "amusement", "anger", "annoyance", "approval", "caring",
+    "confusion", "curiosity", "desire", "disappointment", "disapproval",
+    "disgust", "embarrassment", "excitement", "fear", "gratitude", "grief",
+    "joy", "love", "nervousness", "optimism", "pride", "realization", "relief",
+    "remorse", "sadness", "surprise", "neutral",
+]
 HEAVY = {"anger", "annoyance", "disappointment", "disapproval", "embarrassment", "fear", "grief", "nervousness", "remorse", "sadness"}
 LIGHT = {"admiration", "amusement", "approval", "caring", "desire", "excitement", "gratitude", "joy", "love", "optimism", "pride", "relief"}
+LABELS = ["Carrying Heavy Weight", "Grounded & Light", "Reflecting & Processing"]
 
 
-def band_for(labels, names):
-    emotions = {names[index] for index in labels}
-    heavy, light = bool(emotions & HEAVY), bool(emotions & LIGHT)
-    if heavy and not light:
-        return 0
-    if light and not heavy:
-        return 1
-    return 2
+def map_emotions(label_ids):
+    emotions = {EMOTION_NAMES[int(value)] for value in label_ids.split(",")}
+    has_heavy = bool(emotions & HEAVY)
+    has_light = bool(emotions & LIGHT)
+    if has_heavy and not has_light:
+        return LABELS[0]
+    if has_light and not has_heavy:
+        return LABELS[1]
+    return LABELS[2]
+
+
+def read_split(name):
+    path = DATA_DIR / f"{name}.tsv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        print(f"Downloading public GoEmotions {name} split…")
+        urllib.request.urlretrieve(DATA_URL.format(name), path)
+    texts, labels = [], []
+    with path.open(encoding="utf-8", newline="") as source:
+        for row in csv.reader(source, delimiter="\t"):
+            if len(row) >= 2 and row[0].strip():
+                texts.append(row[0].strip())
+                labels.append(map_emotions(row[1]))
+    return texts, labels
 
 
 def main():
-    dataset = load_dataset("google-research-datasets/go_emotions", "simplified")
-    label_names = dataset["train"].features["labels"].feature.names
-
-    def prepare(batch):
-        return {"label": [band_for(labels, label_names) for labels in batch["labels"]]}
-
-    dataset = dataset.map(prepare, batched=True)
-    dataset = dataset.filter(lambda row: bool(row["text"].strip()))
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-
-    def tokenize(batch):
-        return tokenizer(batch["text"], truncation=True, max_length=256)
-
-    tokenized = dataset.map(tokenize, batched=True)
-    tokenized = tokenized.remove_columns(["labels"])
-    tokenized = tokenized.rename_column("label", "labels")
-    tokenized = tokenized.remove_columns([c for c in tokenized["train"].column_names if c not in {"input_ids", "attention_mask", "labels"}])
-    model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_NAME,
-        num_labels=len(LABEL_NAMES),
-        id2label={i: label for i, label in enumerate(LABEL_NAMES)},
-        label2id={label: i for i, label in enumerate(LABEL_NAMES)},
-    )
-
-    args = TrainingArguments(
-        output_dir="backend/training-checkpoints",
-        eval_strategy="epoch",
-        save_strategy="epoch",
-        learning_rate=2e-5,
-        per_device_train_batch_size=16,
-        per_device_eval_batch_size=32,
-        num_train_epochs=3,
-        weight_decay=0.01,
-        load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
-        report_to="none",
-    )
-    trainer = Trainer(model=model, args=args, train_dataset=tokenized["train"], eval_dataset=tokenized["validation"], processing_class=tokenizer)
-    trainer.train()
-    output = trainer.predict(tokenized["test"])
-    predicted = np.argmax(output.predictions, axis=1)
-    print(classification_report(output.label_ids, predicted, target_names=LABEL_NAMES, zero_division=0))
-    trainer.save_model(OUTPUT_DIR)
-    tokenizer.save_pretrained(OUTPUT_DIR)
-    print(f"Saved trained model to {OUTPUT_DIR}")
+    train_texts, train_labels = read_split("train")
+    test_texts, test_labels = read_split("test")
+    features = FeatureUnion([
+        ("word", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=35000, sublinear_tf=True)),
+        ("character", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3, max_features=25000, sublinear_tf=True)),
+    ])
+    model = Pipeline([
+        ("features", features),
+        ("classifier", LogisticRegression(C=3.0, class_weight="balanced", max_iter=300)),
+    ])
+    print(f"Training on {len(train_texts):,} examples; evaluating on {len(test_texts):,} held-out examples.")
+    model.fit(train_texts, train_labels)
+    predictions = model.predict(test_texts)
+    print(classification_report(test_labels, predictions, labels=LABELS, zero_division=0))
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, OUTPUT_PATH, compress=3)
+    print(f"Saved local NoteVault model to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
