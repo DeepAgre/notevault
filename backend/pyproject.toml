@@ -16,6 +16,10 @@ dependencies = [
   "scikit-learn",
   "joblib",
   "pandas",
+  "torch",
+  "transformers",
+  "datasets",
+  "numpy",
 ]
 
 [tool.uv]

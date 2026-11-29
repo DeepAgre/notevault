@@ -106,7 +106,7 @@ def create_note(
     note: NoteCreate,
     current_user: User
 ):
-    # Analyze reflection using OpenRouter Free AI
+    # Analyze reflection with the locally fine-tuned NoteVault classifier.
     ai_analysis = analyze_reflection_with_ai(note.title, note.content)
     
     sentiment_band = ai_analysis.get("sentiment_band", "Reflecting & Processing")
@@ -125,6 +125,10 @@ def create_note(
     db.add(new_note)
     db.commit()
     db.refresh(new_note)
+    # Return non-persisted explanatory metadata with the save response.
+    new_note.empathetic_insight = empathetic_insight
+    new_note.model_confidence = ai_analysis.get("model_confidence")
+    new_note.model_name = ai_analysis.get("model_name")
 
     # Return dictionary or object containing crisis flags if frontend needs it immediately
     # (NoteResponse schema handles standard fields, you can attach custom metadata if needed)

@@ -49,6 +49,9 @@ class NoteResponse(BaseModel):
     
     # --- NEW ML SENTIMENT BAND FIELD FOR FRONTEND ---
     sentiment_band: str | None = "Reflecting & Processing"
+    empathetic_insight: str | None = None
+    model_confidence: float | None = None
+    model_name: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

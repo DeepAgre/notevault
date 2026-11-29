@@ -1,155 +1,75 @@
+"""Local transformer based reflection analysis.
+
+The classifier is trained with ``train_model.py`` and loaded from
+``WELLNESS_MODEL_PATH``. Crisis language is handled by a deliberately
+conservative safety layer; it is not presented as a diagnosis.
+"""
+
 import os
 import re
-import json
-import requests
-from dotenv import load_dotenv
+from functools import lru_cache
+from pathlib import Path
 
-load_dotenv()
-
-
-def _extract_json(text: str) -> dict:
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if not match:
-        raise ValueError(f"No JSON object found in response: {text[:200]}")
-    return json.loads(match.group(0))
+LABELS = ["Carrying Heavy Weight", "Grounded & Light", "Reflecting & Processing"]
 
 
-def _fallback_sentiment(title: str, content: str) -> dict:
-    text = f"{title} {content}".lower()
+@lru_cache(maxsize=1)
+def _load_classifier():
+    from transformers import pipeline
 
-    crisis_terms = [
-        "hopeless",
-        "trapped",
-        "can't go on",
-        "cant go on",
-        "end it",
-        "give up on life",
-        "self harm",
-        "suicid",
-        "no way forward",
-    ]
-    heavy_terms = [
-        "exhausted",
-        "burned out",
-        "burnt out",
-        "overwhelmed",
-        "stressed",
-        "falling behind",
-        "heavy",
-        "anxious",
-        "anxiety",
-        "drained",
-        "defeated",
-        "pointless",
-    ]
-    positive_terms = [
-        "grateful",
-        "calm",
-        "peaceful",
-        "happy",
-        "relieved",
-        "energized",
-        "grounded",
-        "progress",
-        "accomplished",
-        "thankful",
-    ]
+    default_path = Path(__file__).resolve().parent / "models" / "wellness-distilbert"
+    model_path = os.getenv("WELLNESS_MODEL_PATH", str(default_path))
+    is_hub_id = "/" in model_path and not model_path.startswith((".", "/"))
+    if not os.path.isdir(model_path) and not is_hub_id:
+        raise RuntimeError(
+            "The NoteVault reflection model is not installed. Train it with "
+            "backend/train_model.py and set WELLNESS_MODEL_PATH to its output."
+        )
+    return pipeline("text-classification", model=model_path, tokenizer=model_path, top_k=None)
 
-    if any(term in text for term in crisis_terms):
-        return {
-            "sentiment_band": "Critical Distress",
-            "sentiment_score": 0.1,
-            "crisis_detected": True,
-            "empathetic_insight": "You do not have to carry this alone—please reach out to someone you trust or a local support line right away.",
-        }
 
-    if any(term in text for term in heavy_terms):
-        return {
-            "sentiment_band": "Carrying Heavy Weight",
-            "sentiment_score": 0.25,
-            "crisis_detected": False,
-            "empathetic_insight": "It makes sense you feel worn down under heavy pressure—take one small step at a time and give yourself room to breathe.",
-        }
-
-    if any(term in text for term in positive_terms):
-        return {
-            "sentiment_band": "Grounded & Light",
-            "sentiment_score": 0.8,
-            "crisis_detected": False,
-            "empathetic_insight": "Hold onto this steadier moment and let that calm carry into the rest of your day.",
-        }
-
-    return {
-        "sentiment_band": "Reflecting & Processing",
-        "sentiment_score": 0.5,
-        "crisis_detected": False,
-        "empathetic_insight": "Your thoughts are safe here. Keep going one step at a time.",
-    }
+def _safety_signal(text: str) -> bool:
+    # A narrow safety net for explicit imminent-risk language. This does not
+    # decide sentiment and must not be interpreted as a clinical assessment.
+    patterns = (
+        r"\b(?:suicid(?:e|al)|kill myself|end my life|self[- ]harm)\b",
+        r"\b(?:planning|plan) to (?:hurt|harm|kill) myself\b",
+    )
+    return any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns)
 
 
 def analyze_reflection_with_ai(title: str, content: str):
-    api_key = os.getenv("OPENROUTER_API_KEY")
-    full_text = f"Title: {title}\nContent: {content}"
-
-    if not api_key:
-        return _fallback_sentiment(title, content)
-
-    url = "https://openrouter.ai/api/v1/chat/completions"
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "HTTP-Referer": "https://notevaultspace.vercel.app",
-        "X-Title": "NoteVault Sanctuary",
-        "Content-Type": "application/json",
-    }
-
-    configured_model = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
-    models_to_try = list(
-        dict.fromkeys([
-            configured_model,
-            "meta-llama/llama-3.3-70b-instruct:free",
-            "inclusionai/ling-3.2-flash:free",
-            "openrouter/free",
-        ])
-    )
-
-    system_prompt = (
-        "You are an empathetic psychological and sentiment analysis engine for a mental wellness journaling app. "
-        "Analyze the user's reflection text and output ONLY a raw JSON object with no markdown or extra text, using these exact keys:\n"
-        '1. "sentiment_band": Choose ONE from exactly these four: '
-        '["Carrying Heavy Weight", "Grounded & Light", "Reflecting & Processing", "Critical Distress"].\n'
-        '2. "sentiment_score": A float between 0.0 (very negative) and 1.0 (very positive).\n'
-        '3. "crisis_detected": Boolean (true if the user expresses explicit self-harm, suicidal ideation, or extreme severe depression; false otherwise).\n'
-        '4. "empathetic_insight": A short, 1-sentence comforting micro-insight or wellness encouragement for the user.'
-    )
-
-    for model_name in models_to_try:
-        payload = {
-            "model": model_name,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": full_text},
-            ],
-            "temperature": 0.2,
+    text = f"{title.strip()}\n{content.strip()}".strip()
+    if not text:
+        return {
+            "sentiment_band": "Reflecting & Processing",
+            "sentiment_score": 0.5,
+            "crisis_detected": False,
+            "empathetic_insight": "A blank page is a valid place to begin.",
         }
 
-        try:
-            response = requests.post(url, headers=headers, json=payload, timeout=15)
-            if response.status_code == 200:
-                res_data = response.json()
-                content_string = res_data["choices"][0]["message"]["content"].strip()
-                parsed_json = _extract_json(content_string)
-                return {
-                    "sentiment_band": parsed_json.get("sentiment_band", "Reflecting & Processing"),
-                    "sentiment_score": float(parsed_json.get("sentiment_score", 0.5)),
-                    "crisis_detected": bool(parsed_json.get("crisis_detected", False)),
-                    "empathetic_insight": parsed_json.get(
-                        "empathetic_insight",
-                        "Your thoughts are safe here. Keep going one step at a time.",
-                    ),
-                }
-            else:
-                print(f"OpenRouter Error ({model_name}):", response.status_code, response.text)
-        except Exception as e:
-            print(f"AI Service Exception ({model_name}):", e)
+    crisis_detected = _safety_signal(text)
+    predictions = _load_classifier()(text[:4000])[0]
+    by_label = {item["label"]: float(item["score"]) for item in predictions}
+    selected = max(by_label, key=by_label.get)
+    band = selected if selected in LABELS else "Reflecting & Processing"
+    score = by_label.get("Grounded & Light", 0.0) + 0.5 * by_label.get("Reflecting & Processing", 0.0)
 
-    return _fallback_sentiment(title, content)
+    insights = {
+        "Carrying Heavy Weight": "You have named something difficult; what is one small, kind next step you can choose?",
+        "Grounded & Light": "Notice what is helping you feel steady, and consider how you might return to it.",
+        "Reflecting & Processing": "You do not need to solve everything at once; stay curious about what this moment is asking of you.",
+    }
+    if crisis_detected:
+        insight = "Your safety matters. Please contact someone you trust or local emergency or crisis support now."
+    else:
+        insight = insights[band]
+
+    return {
+        "sentiment_band": "Critical Distress" if crisis_detected else band,
+        "sentiment_score": round(max(0.0, min(1.0, score)), 4),
+        "crisis_detected": crisis_detected,
+        "empathetic_insight": insight,
+        "model_confidence": round(by_label.get(selected, 0.0), 4),
+        "model_name": "NoteVault DistilBERT · GoEmotions fine-tune",
+    }

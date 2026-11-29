@@ -158,7 +158,7 @@ function Reflections() {
       if (res.data && res.data.sentiment_band === "Critical Distress") {
         setShowCrisisModal(true);
       } else {
-        toast.success("Reflection saved safely");
+        toast.success(res.data?.empathetic_insight || "Reflection saved safely");
       }
 
       resetEditor();
