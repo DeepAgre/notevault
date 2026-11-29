@@ -11,6 +11,7 @@ import Reflections from "./pages/Reflections";
 import WellnessArcade from "./pages/WellnessArcade";
 import About from "./pages/About";
 import GlobalAudioPlayer from "./components/GlobalAudioPlayer";
+import AppShell from "./components/AppShell";
 
 // Helper component to conditionally display the global player only on authenticated pages
 function ConditionalAudioPlayer() {
@@ -53,68 +54,15 @@ function App() {
         />
 
         {/* Protected routes */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/settings"
-          element={
-            <ProtectedRoute>
-              <Settings />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/trash"
-          element={
-            <ProtectedRoute>
-              <Trash />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/resources"
-          element={
-            <ProtectedRoute>
-              <Resources />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/reflections"
-          element={
-            <ProtectedRoute>
-              <Reflections />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/wellness-arcade"
-          element={
-            <ProtectedRoute>
-              <WellnessArcade />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/about"
-          element={
-            <ProtectedRoute>
-              <About />
-            </ProtectedRoute>
-          }
-        />
+        <Route element={<ProtectedRoute><AppShell /></ProtectedRoute>}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/trash" element={<Trash />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/reflections" element={<Reflections />} />
+          <Route path="/wellness-arcade" element={<WellnessArcade />} />
+          <Route path="/about" element={<About />} />
+        </Route>
 
       </Routes>
     </>

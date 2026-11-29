@@ -199,9 +199,8 @@ function Settings() {
   useEffect(() => {
     const fetchProfileAndStats = async () => {
       try {
-        const profileRes = await api.get("/profile");
+        const [profileRes, dashRes] = await Promise.all([api.get("/profile"), api.get("/dashboard")]);
         setProfile(profileRes.data);
-        const dashRes = await api.get("/dashboard");
         if (dashRes.data && dashRes.data.stats) {
           setStats(dashRes.data.stats);
         }

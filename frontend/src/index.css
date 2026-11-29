@@ -54,6 +54,55 @@ main.min-w-0 input:focus, main.min-w-0 textarea:focus, main.min-w-0 select:focus
   aside[class*="w-[250px]"] { position: fixed; }
   .nv-register-layout::before { display: none; }
 }
+
+/* One navigation and page frame for every signed-in route. */
+.nv-app-shell { min-height: 100vh; color: var(--nv-ink); background: #f2f0ea; }
+.nv-sidebar { position: fixed; z-index: 60; inset: 0 auto 0 0; display: flex; width: 252px; flex-direction: column; padding: 28px 18px 18px; color: #edf1e8; background: #293b32; }
+.nv-brand { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; color: inherit; text-align: left; font-size: 14px; font-weight: 900; letter-spacing: -.04em; }
+.nv-brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; color: #26382d; background: var(--nv-lime); }
+.nv-brand-dot { margin-left: 2px; color: #c8f169; font-size: 9px; vertical-align: top; }
+.nv-side-label { margin: 42px 10px 12px; color: #94a397; font-size: 9px; font-weight: 800; letter-spacing: .2em; }
+.nv-main-nav, .nv-secondary-nav { display: grid; gap: 5px; }
+.nv-nav-link { display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 0 12px; border: 1px solid transparent; border-radius: 12px; color: #c4cec4; font-size: 12px; font-weight: 600; text-decoration: none; transition: .18s ease; }
+.nv-nav-link:hover { color: white; background: rgba(255,255,255,.07); }
+.nv-nav-link.is-active { border-color: rgba(200,241,105,.13); color: #eaf7cf; background: rgba(200,241,105,.11); box-shadow: inset 3px 0 #c8f169; }
+.nv-nav-arrow { margin-left: auto; opacity: 0; transition: .18s ease; }
+.nv-nav-link:hover .nv-nav-arrow, .nv-nav-link.is-active .nv-nav-arrow { opacity: .6; }
+.nv-more-label { margin-top: 30px; }
+.nv-sidebar-bottom { margin-top: auto; }
+.nv-note-card { position: relative; overflow: hidden; padding: 17px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.055); }
+.nv-note-kicker { color: #c8f169; font-size: 8px; font-weight: 800; letter-spacing: .18em; }
+.nv-note-card p { max-width: 155px; margin: 10px 0 0; color: #e4e9df; font-family: Georgia, serif; font-size: 15px; line-height: 1.35; }
+.nv-note-star { position: absolute; right: 12px; bottom: 6px; color: #c8f169; font-size: 34px; }
+.nv-logout { display: flex; width: 100%; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 12px; border: 0; border-radius: 11px; color: #bdc8bd; background: transparent; font-size: 12px; text-align: left; }
+.nv-logout:hover { color: white; background: rgba(255,255,255,.07); }
+.nv-content-column { min-width: 0; min-height: 100vh; margin-left: 252px; }
+.nv-route-frame > * { min-height: 100vh; }
+.nv-route-frame aside[class*="w-[250px]"] { display: none !important; }
+.nv-route-frame main.min-w-0 > [class~="md:hidden"] { display: none !important; }
+.nv-route-frame main.min-w-0 { padding: 36px clamp(22px, 4vw, 62px) 96px !important; background: #f2f0ea !important; }
+.nv-route-frame main.min-w-0 > header { max-width: 1100px; }
+.nv-route-frame main.min-w-0 > div, .nv-route-frame main.min-w-0 > section { max-width: 1200px; }
+.nv-route-frame [class*="bg-white"] { border-color: #e7e5dc; }
+.nv-route-frame [class*="rounded-[32px]"], .nv-route-frame [class*="rounded-[28px]"] { border-radius: 22px; }
+.nv-route-frame [class*="shadow-sm"] { box-shadow: 0 8px 28px rgba(39,54,44,.045); }
+.nv-mobile-topbar, .nv-mobile-nav { display: none; }
+.nv-menu-scrim { display: none; }
+
+@media (max-width: 767px) {
+  .nv-sidebar { transform: translateX(-102%); transition: transform .24s ease; box-shadow: 18px 0 50px rgba(16,27,19,.18); }
+  .nv-sidebar.is-open { transform: translateX(0); }
+  .nv-content-column { margin-left: 0; padding-bottom: 70px; }
+  .nv-mobile-topbar { position: sticky; z-index: 40; top: 0; display: flex; height: 58px; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid #e5e4dc; background: rgba(248,247,242,.94); backdrop-filter: blur(16px); }
+  .nv-mobile-topbar .nv-brand { color: #293b32; }
+  .nv-menu-toggle { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #e0e2d9; border-radius: 12px; color: #31463a; background: #fffefa; }
+  .nv-route-frame > * { min-height: calc(100vh - 58px); }
+  .nv-route-frame main.min-w-0 { padding: 22px 16px 40px !important; }
+  .nv-mobile-nav { position: fixed; z-index: 35; inset: auto 10px 10px; display: flex; justify-content: space-around; padding: 8px 5px; border: 1px solid #e2e3da; border-radius: 18px; background: rgba(250,249,245,.94); box-shadow: 0 12px 34px rgba(35,51,41,.12); backdrop-filter: blur(18px); }
+  .nv-mobile-nav a { display: grid; min-width: 58px; justify-items: center; gap: 3px; padding: 4px; border-radius: 11px; color: #78847a; font-size: 9px; text-decoration: none; }
+  .nv-mobile-nav a.is-active { color: #31463a; background: #e9efdf; }
+  .nv-menu-scrim { position: fixed; z-index: 55; inset: 0; display: block; border: 0; background: rgba(24,35,28,.32); }
+}
 main { scroll-margin-top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {

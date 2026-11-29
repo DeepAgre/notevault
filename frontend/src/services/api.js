@@ -1,7 +1,10 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://notevaultspace.vercel.app/api", // or your local backend URL
+  // Same-origin calls avoid cross-site DNS/TLS overhead on Vercel. Vite proxies
+  // this path to the local FastAPI server during development.
+  baseURL: "/api",
+  timeout: 15000,
 });
 
 // Request interceptor to attach token
