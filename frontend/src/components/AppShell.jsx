@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { BookOpen, Compass, FileText, Info, LogOut, Menu, Settings, Sparkles, Trash2, X } from "lucide-react";
 import GlobalAudioPlayer from "./GlobalAudioPlayer";
 
@@ -14,6 +15,8 @@ const links = [
 export default function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const outlet = useOutlet();
   const logout = () => { localStorage.removeItem("token"); navigate("/"); };
   const navItem = ({ to, label, icon: Icon }) => (
     <NavLink key={to} to={to} end={to === "/dashboard"} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nv-nav-link ${isActive ? "is-active" : ""}`}>
@@ -45,7 +48,13 @@ export default function AppShell() {
           <button className="nv-brand" onClick={() => navigate("/dashboard")}><span className="nv-brand-mark"><span>N</span></span><span>NOTEVAULT</span></button>
           <button className="nv-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X /> : <Menu />}</button>
         </header>
-        <div className="nv-route-frame"><Outlet /></div>
+        <div className="nv-route-frame">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={location.pathname} className="nv-route-transition" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+              {outlet}
+            </motion.div>
+          </AnimatePresence>
+        </div>
         <nav className="nv-mobile-nav" aria-label="Main navigation">{links.slice(0, 4).map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === "/dashboard"} aria-label={label} className={({ isActive }) => isActive ? "is-active" : ""}><Icon size={18} /><span>{label}</span></NavLink>)}</nav>
       </div>
       {menuOpen && <button className="nv-menu-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}

@@ -15,6 +15,7 @@ import {
   Info,
   Compass,
   Sparkles,
+  ArrowUpRight,
 } from "lucide-react";
 import api from "../services/api";
 import toast from "react-hot-toast";
@@ -366,6 +367,19 @@ function Dashboard() {
               </div>
             </div>
           </div>
+
+          <section className="nv-dashboard-lower" aria-label="Continue from here">
+            <div className="nv-dashboard-recent">
+              <div className="nv-dashboard-section-head"><div><p>Pick up where you left off</p><h2>Recent reflections</h2></div><button onClick={() => navigate("/reflections")}>Open journal <ArrowUpRight size={16} /></button></div>
+              {notes.length ? <div className="nv-dashboard-note-list">{notes.slice(0, 3).map((note) => <button key={note.id} className="nv-dashboard-note" onClick={() => navigate("/reflections")}><span><strong>{note.title || "Untitled reflection"}</strong><small>{note.created_at ? new Date(note.created_at).toLocaleDateString() : "Saved reflection"}</small></span><ArrowUpRight size={16} /></button>)}</div> : <p className="nv-dashboard-empty">Your first reflection will appear here. Start with a sentence about what is on your mind.</p>}
+            </div>
+            <div className="nv-dashboard-shortcuts">
+              <p>Make room for a pause</p><h2>What would help right now?</h2>
+              <button onClick={() => navigate("/wellness-arcade")}><span><Sparkles size={18} /> Try a short reset</span><ArrowUpRight size={16} /></button>
+              <button onClick={() => setShowModal(true)}><span><Plus size={18} /> Write a reflection</span><ArrowUpRight size={16} /></button>
+              <button onClick={() => navigate("/resources")}><span><BookOpen size={18} /> Find a resource</span><ArrowUpRight size={16} /></button>
+            </div>
+          </section>
 
 
         </main>
