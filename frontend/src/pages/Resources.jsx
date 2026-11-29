@@ -55,8 +55,6 @@ function Resources() {
 
   return (
     <div className="min-h-screen bg-[#F2F0EA] text-[#24342C] pb-20">
-      <div className="pointer-events-none fixed -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#D9F5FF] blur-3xl opacity-60" />
-      <div className="pointer-events-none fixed -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-[#F0E5FF] blur-3xl opacity-60" />
 
       <div className="relative flex min-h-screen">
         {/* Desktop Sidebar */}

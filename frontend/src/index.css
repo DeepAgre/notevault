@@ -97,6 +97,24 @@ main.min-w-0 input:focus, main.min-w-0 textarea:focus, main.min-w-0 select:focus
 .nv-route-frame [class*="text-[#7C6CF2]"], .nv-route-frame [class*="text-[#6657D8]"], .nv-route-frame [class*="text-[#6E5EE5]"], .nv-route-frame [class*="text-cyan-"] { color: #50694a !important; }
 .nv-route-frame [class*="bg-[#F0EDFF]"] { background-color: #e8eee0 !important; }
 .nv-route-frame [class*="border-[#D4CFF5]"] { border-color: #d9e2d1 !important; }
+.nv-route-frame main.min-w-0 { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.nv-route-frame main.min-w-0 h1 { max-width: 18ch; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.35rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.03; letter-spacing: -.045em; }
+.nv-route-frame main.min-w-0 h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.025em; }
+.nv-route-frame main.min-w-0 p { line-height: 1.65; }
+.nv-route-frame [class*="backdrop-blur"] { backdrop-filter: none !important; }
+.nv-route-frame [class*="rounded-full"]:not([class*="h-"]) { border-radius: 8px !important; }
+.nv-route-frame [class*="rounded-[32px]"], .nv-route-frame [class*="rounded-[28px]"], .nv-route-frame [class*="rounded-3xl"] { border-radius: 18px !important; }
+.nv-route-frame [class*="hover:-translate-y"], .nv-route-frame [class*="whileHover"] { transform: none; }
+.nv-route-frame [class*="shadow-xl"], .nv-route-frame [class*="shadow-2xl"] { box-shadow: 0 14px 36px rgba(38,52,42,.09) !important; }
+.nv-route-frame [class*="bg-gradient-"] { background-image: none !important; background-color: #e9eee4 !important; }
+.nv-entry [class*="blur-"] { display: none !important; }
+.nv-entry .inline-flex.rounded-full { border-radius: 4px !important; }
+.nv-entry h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.nv-entry .absolute.-right-8 { display: none !important; }
+.nv-entry .overflow-hidden.rounded-\[30px\] { border: 1px solid #e0dfd7; border-radius: 18px; box-shadow: 0 14px 38px rgba(38,52,42,.08); }
+.nv-entry .relative.h-36 { background: #293b32; }
+.nv-entry input { border-radius: 8px !important; background: #fffefa !important; }
+.nv-entry button[type="submit"] { border-radius: 8px !important; }
 
 @media (max-width: 767px) {
   .nv-sidebar { transform: translateX(-102%); transition: transform .24s ease; box-shadow: 18px 0 50px rgba(16,27,19,.18); }
