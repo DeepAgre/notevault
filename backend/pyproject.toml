@@ -18,7 +18,6 @@ dependencies = [
   "pandas",
   "torch",
   "transformers",
-  "datasets",
   "numpy",
 ]
 
