@@ -49,7 +49,24 @@ def analyze_reflection_with_ai(title: str, content: str):
         }
 
     crisis_detected = _safety_signal(text)
-    predictions = _load_classifier()(text[:4000])[0]
+    try:
+        predictions = _load_classifier()(text[:4000])[0]
+    except Exception:
+        # Keep journaling available while model weights/runtime are not yet
+        # configured. This is intentionally a neutral state, not a rule-based
+        # sentiment guess, and the response names the missing model explicitly.
+        return {
+            "sentiment_band": "Critical Distress" if crisis_detected else "Reflecting & Processing",
+            "sentiment_score": 0.5,
+            "crisis_detected": crisis_detected,
+            "empathetic_insight": (
+                "Your safety matters. Please contact someone you trust or local emergency or crisis support now."
+                if crisis_detected
+                else "Your reflection is saved. The NoteVault model still needs to be configured before it can analyze entries."
+            ),
+            "model_confidence": None,
+            "model_name": "Model not configured",
+        }
     by_label = {item["label"]: float(item["score"]) for item in predictions}
     selected = max(by_label, key=by_label.get)
     band = selected if selected in LABELS else "Reflecting & Processing"
