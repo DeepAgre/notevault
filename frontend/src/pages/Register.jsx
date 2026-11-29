@@ -106,12 +106,6 @@ function Register() {
 
   return (
     <div className="nv-register relative min-h-screen overflow-hidden bg-[#fffaf7] text-slate-900">
-      {/* Colorful background */}
-      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-cyan-300/40 blur-[110px]" />
-      <div className="pointer-events-none absolute right-[-120px] top-20 h-[420px] w-[420px] rounded-full bg-pink-300/40 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-[-160px] left-[20%] h-[420px] w-[420px] rounded-full bg-purple-300/30 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-[-120px] right-[10%] h-[320px] w-[320px] rounded-full bg-yellow-200/50 blur-[110px]" />
-
       {/* Main */}
       <div className="nv-register-layout relative mx-auto flex min-h-screen items-center justify-center px-5 py-10 md:px-10">
         <motion.div
@@ -123,10 +117,10 @@ function Register() {
           {/* Logo */}
           <div className="mb-8 text-center">
             <h1 className="text-5xl font-black tracking-tight text-slate-900">
-              Note<span className="text-cyan-500">Vault</span>
+              NoteVault
             </h1>
             <p className="mt-3 text-sm text-slate-500">
-              Create your account
+              A private place for your thoughts.
             </p>
           </div>
 

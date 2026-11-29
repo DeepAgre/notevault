@@ -463,7 +463,7 @@ function Dashboard() {
               </div>
 
               <div className="mt-6 border-t border-[#F0ECE1] pt-3">
-                <p className="text-[11px] text-[#77716B] italic text-center">Analyzed via OpenRouter AI Sentiment Model</p>
+                <p className="text-[11px] text-[#77716B] italic text-center">Private, on-device style analysis with NoteVault’s local model</p>
               </div>
             </div>
           </div>
@@ -683,7 +683,7 @@ function Dashboard() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#625E59]">
                 {showInfoModal === "sprout" && "Sprout is your gentle emotional companion here to offer a listening presence, soothing words, and a calm space whenever you log your thoughts."}
-                {showInfoModal === "spectrum" && "The emotional spectrum scale maps your reflections using an advanced OpenRouter AI model to accurately categorize entries into grounded, processing, or heavy weights."}
+                {showInfoModal === "spectrum" && "The spectrum is an approximate reflection aid from NoteVault’s locally trained emotion model. It is not a diagnosis, and you can disagree with its reading."}
               </p>
               <div className="mt-7 flex justify-end">
                 <button onClick={() => setShowInfoModal(null)} className="cursor-pointer rounded-xl bg-[#292726] px-5 py-2.5 text-sm font-medium text-white">Got it</button>
